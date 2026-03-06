@@ -1,0 +1,235 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam Gyan â€“ Discover & Apply for Exams Worldwide</title>
+    <meta
+      name="description"
+      content="Find and apply for entrance exams in India and across the world. JEE, NEET, CAT, SAT, GRE and more."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/chatbot.css" />
+    <style>
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .profile-link {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .profile-link:hover {
+        color: var(--accent-hover);
+      }
+
+      .logout-link {
+        color: #ef4444;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 500;
+      }
+
+      .logout-link:hover {
+        color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="login.html" id="login-link">Login</a>
+          <a
+            href="user-profile.html"
+            id="profile-link"
+            class="profile-link"
+            style="display: none"
+            >Profile</a
+          >
+          <a href="#" id="logout-link" class="logout-link" style="display: none"
+            >Logout</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>Discover exams worldwide.<br />Apply in one place.</h1>
+          <p>
+            Find entrance exams in India and across the globeâ€”engineering,
+            medical, MBA, law, government, and more. Get deadlines and official
+            apply links.
+          </p>
+          <form
+            class="search-wrap"
+            id="hero-search"
+            action="exams.html"
+            method="get"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            <input
+              type="search"
+              name="q"
+              placeholder="Search exams (e.g. JEE, NEET, SAT)..."
+              autocomplete="off"
+              id="hero-search-input"
+            />
+          </form>
+          <p class="hero-cta">
+            Browse by country & category â†’
+            <a href="exams.html">View all exams</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Featured exams</h2>
+            <a href="exams.html" class="btn btn-outline">View all</a>
+          </div>
+          <div class="exam-grid" id="featured-exams">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title" style="margin-bottom: 16px">
+            Exams by country
+          </h2>
+          <p style="color: var(--text-muted); margin-bottom: 24px">
+            We list official exams from India, USA, UK, Australia, Germany,
+            China, Japan and more. Each card links to the official application
+            portal.
+          </p>
+          <div class="exam-grid" id="all-exams-preview">
+            <!-- Filled by JS: first 8 -->
+          </div>
+          <div style="text-align: center; margin-top: 28px">
+            <a href="exams.html" class="btn">Browse all exams</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 20px;
+        "
+      >
+        <p style="margin: 0">
+          Exam Gyan â€“ Your guide to exams worldwide. Always apply via official
+          links.
+        </p>
+        <div style="display: flex; gap: 20px; font-size: 14px">
+          <a
+            href="terms.html"
+            style="
+              color: var(--accent);
+              text-decoration: none;
+              transition: color 0.2s;
+            "
+            >Terms & Conditions</a
+          >
+          <a
+            href="accept-terms.html"
+            style="
+              color: var(--accent);
+              text-decoration: none;
+              transition: color 0.2s;
+            "
+            >Accept Terms</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="data/exams.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      // Handle authentication in navigation
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (AuthAPI.isAuthenticated()) {
+          document.getElementById("login-link").style.display = "none";
+          document.getElementById("profile-link").style.display =
+            "inline-block";
+          document.getElementById("logout-link").style.display = "inline-block";
+        }
+
+        // Handle logout
+        document
+          .getElementById("logout-link")
+          .addEventListener("click", (e) => {
+            e.preventDefault();
+            if (confirm("Are you sure you want to logout?")) {
+              AuthAPI.logout();
+              window.location.href = "login.html";
+            }
+          });
+      });
+    </script>
+    <script src="js/chatbot.js"></script>
+    <script>
+      (async function () {
+        const dataset = await fetchExamDataset();
+        const exams = Array.isArray(dataset.exams) ? dataset.exams : [];
+        const featured = exams.filter((e) => e.featured);
+        renderExamCards(document.getElementById("featured-exams"), featured);
+        renderExamCards(
+          document.getElementById("all-exams-preview"),
+          exams.slice(0, 8),
+        );
+
+        const form = document.getElementById("hero-search");
+        const input = document.getElementById("hero-search-input");
+        if (form && input) {
+          form.addEventListener("submit", function (e) {
+            if (!input.value.trim()) {
+              e.preventDefault();
+              window.location.href = "exams.html";
+            }
+          });
+        }
+      })();
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>

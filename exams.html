@@ -1,0 +1,558 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Exams â€“ Exam Gyan</title>
+    <meta
+      name="description"
+      content="Browse all entrance exams by country and category. India, USA, UK and worldwide."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/chatbot.css" />
+    <style>
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .profile-link {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .profile-link:hover {
+        color: var(--accent-hover);
+      }
+
+      .logout-link {
+        color: #ef4444;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 500;
+      }
+
+      .logout-link:hover {
+        color: #dc2626;
+      }
+
+      .section.has-books {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section.has-books .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .section-books {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .book-float {
+        position: absolute;
+        width: 62px;
+        height: 44px;
+        border-radius: 8px;
+        border: 1px solid rgba(var(--accent-rgb), 0.28);
+        background: linear-gradient(
+          140deg,
+          rgba(var(--accent-rgb), 0.24),
+          rgba(var(--secondary-rgb), 0.28)
+        );
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        opacity: 0.28;
+        transform-origin: center;
+        --px: 0px;
+        --py: 0px;
+        --angle: -4deg;
+        --lift: 14px;
+        --drift: 6px;
+        animation: floatBook 8s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      .book-float::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 6px;
+        bottom: 6px;
+        width: 4px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      .book-float::after {
+        content: "";
+        position: absolute;
+        left: 16px;
+        right: 8px;
+        top: 10px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.4);
+        box-shadow:
+          0 7px 0 rgba(255, 255, 255, 0.35),
+          0 14px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      .book-1 {
+        left: 6%;
+        top: 18%;
+        --angle: -6deg;
+        --lift: 12px;
+        --drift: 5px;
+        animation-duration: 7.2s;
+        animation-delay: 0s;
+      }
+
+      .book-2 {
+        left: 19%;
+        top: 58%;
+        --angle: 6deg;
+        --lift: 16px;
+        --drift: 7px;
+        animation-duration: 9.1s;
+        animation-delay: 1.1s;
+      }
+
+      .book-3 {
+        left: 34%;
+        top: 25%;
+        --angle: -5deg;
+        --lift: 15px;
+        --drift: 8px;
+        animation-duration: 8.4s;
+        animation-delay: 2.2s;
+      }
+
+      .book-4 {
+        left: 49%;
+        top: 68%;
+        --angle: 5deg;
+        --lift: 13px;
+        --drift: 6px;
+        animation-duration: 8.8s;
+        animation-delay: 0.9s;
+      }
+
+      .book-5 {
+        left: 63%;
+        top: 16%;
+        --angle: -7deg;
+        --lift: 17px;
+        --drift: 7px;
+        animation-duration: 9.5s;
+        animation-delay: 1.8s;
+      }
+
+      .book-6 {
+        left: 78%;
+        top: 52%;
+        --angle: 4deg;
+        --lift: 12px;
+        --drift: 5px;
+        animation-duration: 7.8s;
+        animation-delay: 2.7s;
+      }
+
+      .book-7 {
+        left: 90%;
+        top: 24%;
+        --angle: -5deg;
+        --lift: 14px;
+        --drift: 6px;
+        animation-duration: 8.6s;
+        animation-delay: 1.4s;
+      }
+
+      .book-8 {
+        left: 86%;
+        top: 76%;
+        --angle: 6deg;
+        --lift: 16px;
+        --drift: 8px;
+        animation-duration: 9.8s;
+        animation-delay: 2.9s;
+      }
+
+      @keyframes floatBook {
+        0%,
+        100% {
+          transform: translate3d(var(--px), var(--py), 0)
+            rotate(calc(var(--angle) - 3deg));
+        }
+        25% {
+          transform: translate3d(
+              calc(var(--px) + var(--drift)),
+              calc(var(--py) - var(--lift)),
+              0
+            )
+            rotate(calc(var(--angle) + 4deg));
+        }
+        50% {
+          transform: translate3d(
+              var(--px),
+              calc(var(--py) - var(--lift) - 4px),
+              0
+            )
+            rotate(calc(var(--angle) + 1deg));
+        }
+        75% {
+          transform: translate3d(
+              calc(var(--px) - var(--drift)),
+              calc(var(--py) - var(--lift)),
+              0
+            )
+            rotate(calc(var(--angle) - 4deg));
+        }
+      }
+
+      @media (max-width: 900px) {
+        .book-float {
+          width: 50px;
+          height: 36px;
+          opacity: 0.22;
+        }
+
+        .book-7,
+        .book-8 {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .book-float {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="exams.html" class="active">All Exams</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section has-books">
+        <div class="section-books" aria-hidden="true">
+          <span class="book-float book-1" data-depth="0.45"></span>
+          <span class="book-float book-2" data-depth="0.85"></span>
+          <span class="book-float book-3" data-depth="0.65"></span>
+          <span class="book-float book-4" data-depth="1.00"></span>
+          <span class="book-float book-5" data-depth="0.55"></span>
+          <span class="book-float book-6" data-depth="0.90"></span>
+          <span class="book-float book-7" data-depth="0.70"></span>
+          <span class="book-float book-8" data-depth="1.10"></span>
+        </div>
+        <div class="container">
+          <h1 class="section-title" style="margin-bottom: 24px">
+            All exams worldwide
+          </h1>
+          <p style="color: var(--text-muted); margin-bottom: 28px">
+            Filter by country and category. Click any exam for details and the
+            official apply link.
+          </p>
+
+          <div class="filters">
+            <label for="filter-country">Country</label>
+            <select id="filter-country" aria-label="Filter by country">
+              <option value="All">All countries</option>
+              <!-- Filled by JS -->
+            </select>
+            <label for="filter-category">Category</label>
+            <select id="filter-category" aria-label="Filter by category">
+              <option value="All">All categories</option>
+              <!-- Filled by JS -->
+            </select>
+            <label for="sort-region">Sort</label>
+            <select id="sort-region" aria-label="Sort by exam region">
+              <option value="default">Default order</option>
+              <option value="india-first">India first</option>
+              <option value="outside-first">Outside India first</option>
+            </select>
+            <input
+              type="search"
+              id="filter-search"
+              placeholder="Search by name..."
+              class="input-inline"
+              aria-label="Search exams by name"
+            />
+            <span class="result-count" id="result-count"></span>
+          </div>
+
+          <div class="exam-grid" id="exams-list">
+            <!-- Filled by JS -->
+          </div>
+          <div class="empty-state" id="empty-state" style="display: none">
+            <h3>No exams match your filters</h3>
+            <p>Try changing country, category or search term.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 20px;
+        "
+      >
+        <p style="margin: 0">
+          Exam Gyan â€“ Your guide to exams worldwide. Always apply via official
+          links.
+        </p>
+        <div style="display: flex; gap: 20px; font-size: 14px">
+          <a
+            href="terms.html"
+            style="
+              color: var(--accent);
+              text-decoration: none;
+              transition: color 0.2s;
+            "
+            >Terms & Conditions</a
+          >
+          <a
+            href="accept-terms.html"
+            style="
+              color: var(--accent);
+              text-decoration: none;
+              transition: color 0.2s;
+            "
+            >Accept Terms</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="data/exams.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+      (async function () {
+        const countrySelect = document.getElementById("filter-country");
+        const categorySelect = document.getElementById("filter-category");
+        const regionSortSelect = document.getElementById("sort-region");
+        const searchInput = document.getElementById("filter-search");
+        const listEl = document.getElementById("exams-list");
+        const emptyEl = document.getElementById("empty-state");
+        const countEl = document.getElementById("result-count");
+        const dataset = await fetchExamDataset();
+        const exams = Array.isArray(dataset.exams) ? dataset.exams : [];
+        const countries = Array.isArray(dataset.countries)
+          ? dataset.countries
+          : ["All"];
+        const categories = Array.isArray(dataset.categories)
+          ? dataset.categories
+          : ["All"];
+
+        countries
+          .filter((c) => c !== "All")
+          .forEach((c) => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            countrySelect.appendChild(opt);
+          });
+        categories
+          .filter((c) => c !== "All")
+          .forEach((c) => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            categorySelect.appendChild(opt);
+          });
+
+        const params = new URLSearchParams(location.search);
+        const q = params.get("q");
+        const regionSort = params.get("sort");
+        if (q) {
+          searchInput.value = q;
+          searchInput.focus();
+        }
+        if (
+          regionSort &&
+          ["default", "india-first", "outside-first"].includes(regionSort)
+        ) {
+          regionSortSelect.value = regionSort;
+        }
+
+        function isIndiaExam(exam) {
+          return String(exam.country || "").toLowerCase() === "india";
+        }
+
+        function sortExamsByRegion(items, sortMode) {
+          if (sortMode === "default") return items;
+
+          return items.slice().sort((a, b) => {
+            const aIndia = isIndiaExam(a);
+            const bIndia = isIndiaExam(b);
+            if (aIndia !== bIndia) {
+              if (sortMode === "india-first") return aIndia ? -1 : 1;
+              if (sortMode === "outside-first") return aIndia ? 1 : -1;
+            }
+
+            const countryCompare = String(a.country || "").localeCompare(
+              String(b.country || ""),
+            );
+            if (countryCompare !== 0) return countryCompare;
+            return String(a.name || "").localeCompare(String(b.name || ""));
+          });
+        }
+
+        function setupBooksParallax() {
+          const sectionEl = document.querySelector(".section.has-books");
+          if (!sectionEl) return;
+
+          const books = Array.from(
+            sectionEl.querySelectorAll(".section-books .book-float"),
+          );
+          if (!books.length) return;
+
+          const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+          if (prefersReducedMotion || coarsePointer) return;
+
+          let targetX = 0;
+          let targetY = 0;
+          let currentX = 0;
+          let currentY = 0;
+
+          sectionEl.addEventListener(
+            "mousemove",
+            (event) => {
+              const rect = sectionEl.getBoundingClientRect();
+              if (!rect.width || !rect.height) return;
+
+              const normalizedX = (event.clientX - rect.left) / rect.width - 0.5;
+              const normalizedY = (event.clientY - rect.top) / rect.height - 0.5;
+
+              targetX = Math.max(-0.5, Math.min(0.5, normalizedX));
+              targetY = Math.max(-0.5, Math.min(0.5, normalizedY));
+            },
+            { passive: true },
+          );
+
+          sectionEl.addEventListener("mouseleave", () => {
+            targetX = 0;
+            targetY = 0;
+          });
+
+          const animate = () => {
+            currentX += (targetX - currentX) * 0.08;
+            currentY += (targetY - currentY) * 0.08;
+
+            books.forEach((book) => {
+              const depth = Number(book.dataset.depth || 0.8);
+              const px = currentX * 34 * depth;
+              const py = currentY * 24 * depth;
+              book.style.setProperty("--px", px.toFixed(2) + "px");
+              book.style.setProperty("--py", py.toFixed(2) + "px");
+            });
+
+            requestAnimationFrame(animate);
+          };
+
+          requestAnimationFrame(animate);
+        }
+
+        function applyFilters() {
+          const country = countrySelect.value;
+          const category = categorySelect.value;
+          const regionSortMode = regionSortSelect.value;
+          const query = (searchInput.value || "").trim().toLowerCase();
+          const filtered = exams.filter((exam) => {
+            if (country !== "All" && exam.country !== country) return false;
+            if (category !== "All" && exam.category !== category) return false;
+            if (
+              query &&
+              !exam.name.toLowerCase().includes(query) &&
+              !exam.shortDesc.toLowerCase().includes(query) &&
+              !exam.country.toLowerCase().includes(query)
+            )
+              return false;
+            return true;
+          });
+          const ordered = sortExamsByRegion(filtered, regionSortMode);
+          countEl.textContent =
+            filtered.length + " exam" + (filtered.length !== 1 ? "s" : "");
+          renderExamCards(listEl, ordered);
+          emptyEl.style.display = filtered.length ? "none" : "block";
+        }
+
+        countrySelect.addEventListener("change", applyFilters);
+        categorySelect.addEventListener("change", applyFilters);
+        regionSortSelect.addEventListener("change", applyFilters);
+        searchInput.addEventListener("input", applyFilters);
+
+        setupBooksParallax();
+        applyFilters();
+      })();
+    </script>
+
+    <script src="js/auth.js"></script>
+    <script>
+      // Update navigation for authenticated users
+      window.addEventListener("DOMContentLoaded", function () {
+        const navLinks = document.querySelector(".nav-links");
+        const loginLink = navLinks.querySelector('a[href="login.html"]');
+
+        if (AuthAPI.isAuthenticated()) {
+          // Replace Login link with Profile and Logout
+          if (loginLink) {
+            loginLink.innerHTML = "ðŸ‘¤ Profile";
+            loginLink.href = "./user-profile.html";
+            loginLink.classList.add("profile-link");
+            loginLink.classList.remove("active");
+          }
+
+          // Add logout link
+          const logoutLink = document.createElement("a");
+          logoutLink.href = "#logout";
+          logoutLink.textContent = "Logout";
+          logoutLink.classList.add("logout-link");
+          logoutLink.onclick = async function (e) {
+            e.preventDefault();
+            if (confirm("Are you sure you want to logout?")) {
+              try {
+                await AuthAPI.logout();
+                window.location.href = "login.html";
+              } catch (error) {
+                AuthAPI.clearToken();
+                window.location.href = "login.html";
+              }
+            }
+          };
+          navLinks.appendChild(logoutLink);
+        }
+      });
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1770710203184",
+    "name": "kartik",
+    "email": "kartikkj2566@gmail.com",
+    "password": "$2a$10$W4zzwFAgekPxFEbUueJO6.qQ/oVoM0SIg4eJvljXbrRGzGTOGbnhe",
+    "loginMethods": ["email"],
+    "createdAt": "2026-02-10T07:56:43.184Z",
+    "lastLogin": "2026-02-10T07:56:43.184Z",
+    "remember": false
+  }
+]

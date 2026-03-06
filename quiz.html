@@ -1,0 +1,268 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamGyan Quiz Generator</title>
+    <link rel="stylesheet" href="styles/main.css?v=20260306" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="quiz.html" class="active">Quiz</a>
+          <a href="login.html" id="login-link">Login</a>
+          <a
+            href="user-profile.html"
+            id="profile-link"
+            class="profile-link"
+            style="display: none"
+            >Profile</a
+          >
+          <a href="#" id="logout-link" class="logout-link" style="display: none"
+            >Logout</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="quiz-main">
+      <section class="quiz-hero">
+        <div class="quiz-orb quiz-orb-a" aria-hidden="true"></div>
+        <div class="quiz-orb quiz-orb-b" aria-hidden="true"></div>
+        <div class="container">
+          <div class="quiz-hero-grid">
+            <div class="quiz-copy">
+              <p class="quiz-eyebrow">AI Powered Practice</p>
+              <h1>ExamGyan Quiz Generator</h1>
+              <p class="quiz-subtitle">
+                Generate exam-style MCQs in seconds and revise smarter with
+                ExamGyan.
+              </p>
+              <div class="quiz-tags">
+                <span class="quiz-tag">JEE</span>
+                <span class="quiz-tag">NEET</span>
+                <span class="quiz-tag">GK</span>
+                <span class="quiz-tag">CAT</span>
+                <span class="quiz-tag">UPSC</span>
+                <span class="quiz-tag">SAT</span>
+                <span class="quiz-tag">GRE</span>
+                <span class="quiz-tag">SSC</span>
+                <span class="quiz-tag">Bank PO</span>
+              </div>
+              <div class="quiz-live" id="quiz-live">
+                <span class="quiz-live-dot" aria-hidden="true"></span>
+                <span id="quiz-live-text">Checking server connectivity...</span>
+              </div>
+              <div class="quiz-live-notes">
+                <span>Auto retry enabled</span>
+                <span>Smart model fallback</span>
+              </div>
+            </div>
+
+            <div class="quiz-panel">
+              <form id="quiz-form" class="quiz-form">
+                <div class="quiz-field">
+                  <label for="quiz-topic">Quiz Topic</label>
+                  <input
+                    type="text"
+                    id="quiz-topic"
+                    required
+                    placeholder="e.g. Modern Physics, Trigonometry"
+                  />
+                </div>
+
+                <div class="quiz-field">
+                  <label for="quiz-course">Course</label>
+                  <select id="quiz-course">
+                    <optgroup label="Engineering Entrance">
+                      <option value="General">General</option>
+                      <option value="JEE Main">JEE Main</option>
+                      <option value="JEE Advanced">JEE Advanced</option>
+                      <option value="BITSAT">BITSAT</option>
+                      <option value="VITEEE">VITEEE</option>
+                      <option value="SRMJEEE">SRMJEEE</option>
+                      <option value="COMEDK">COMEDK</option>
+                      <option value="MHT-CET">MHT-CET</option>
+                      <option value="KCET">KCET</option>
+                      <option value="WBJEE">WBJEE</option>
+                    </optgroup>
+                    <optgroup label="Medical Entrance">
+                      <option value="NEET UG">NEET UG</option>
+                      <option value="NEET PG">NEET PG</option>
+                      <option value="NEET SS">NEET SS</option>
+                      <option value="INI-CET">INI-CET</option>
+                      <option value="AIIMS Nursing">AIIMS Nursing</option>
+                      <option value="JIPMER">JIPMER</option>
+                      <option value="FMGE">FMGE</option>
+                    </optgroup>
+                    <optgroup label="Management and Commerce">
+                      <option value="CAT">CAT</option>
+                      <option value="XAT">XAT</option>
+                      <option value="MAT">MAT</option>
+                      <option value="CMAT">CMAT</option>
+                      <option value="IPMAT">IPMAT</option>
+                      <option value="CUET UG">CUET UG</option>
+                    </optgroup>
+                    <optgroup label="Government and General Studies">
+                      <option value="UPSC">UPSC</option>
+                      <option value="UPSC CSE">UPSC CSE</option>
+                      <option value="UPSC EPFO">UPSC EPFO</option>
+                      <option value="SSC">SSC</option>
+                      <option value="SSC CGL">SSC CGL</option>
+                      <option value="Bank PO">Bank PO</option>
+                      <option value="Banking PO">Banking PO</option>
+                      <option value="IBPS PO">IBPS PO</option>
+                      <option value="SBI PO">SBI PO</option>
+                      <option value="IBPS RRB PO">IBPS RRB PO</option>
+                      <option value="Railway RRB">Railway RRB</option>
+                      <option value="NDA CDS">NDA CDS</option>
+                      <option value="State PSC">State PSC</option>
+                      <option value="GK">GK</option>
+                      <option value="GK and Current Affairs">
+                        GK and Current Affairs
+                      </option>
+                    </optgroup>
+                    <optgroup label="International">
+                      <option value="SAT">SAT</option>
+                      <option value="PSAT/NMSQT">PSAT/NMSQT</option>
+                      <option value="ACT">ACT</option>
+                      <option value="GRE">GRE</option>
+                      <option value="GRE Subject Test">GRE Subject Test</option>
+                      <option value="GMAT">GMAT</option>
+                      <option value="TOEFL IELTS">TOEFL IELTS</option>
+                    </optgroup>
+                  </select>
+                  <small>Tip: Use quick picks for faster switching.</small>
+                  <div class="course-picks" id="course-picks">
+                    <button
+                      type="button"
+                      class="course-chip"
+                      data-course="JEE Main"
+                    >
+                      JEE Main
+                    </button>
+                    <button
+                      type="button"
+                      class="course-chip"
+                      data-course="JEE Advanced"
+                    >
+                      JEE Advanced
+                    </button>
+                    <button
+                      type="button"
+                      class="course-chip"
+                      data-course="NEET UG"
+                    >
+                      NEET UG
+                    </button>
+                    <button type="button" class="course-chip" data-course="CAT">
+                      CAT
+                    </button>
+                    <button
+                      type="button"
+                      class="course-chip"
+                      data-course="UPSC CSE"
+                    >
+                      UPSC CSE
+                    </button>
+                    <button
+                      type="button"
+                      class="course-chip"
+                      data-course="GK and Current Affairs"
+                    >
+                      GK
+                    </button>
+                    <button type="button" class="course-chip" data-course="SAT">
+                      SAT
+                    </button>
+                    <button type="button" class="course-chip" data-course="GRE">
+                      GRE
+                    </button>
+                    <button
+                      type="button"
+                      class="course-chip"
+                      data-course="SSC CGL"
+                    >
+                      SSC CGL
+                    </button>
+                    <button
+                      type="button"
+                      class="course-chip"
+                      data-course="Bank PO"
+                    >
+                      Bank PO
+                    </button>
+                  </div>
+                </div>
+
+                <div class="quiz-field">
+                  <label for="quiz-difficulty">Difficulty</label>
+                  <select id="quiz-difficulty">
+                    <option value="Medium">Medium</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Hard">Hard</option>
+                  </select>
+                </div>
+
+                <div class="quiz-field">
+                  <label for="quiz-format">Question Format</label>
+                  <select id="quiz-format">
+                    <option value="PYQ">PYQ Style (JEE-like)</option>
+                    <option value="Standard">Standard Quiz</option>
+                  </select>
+                </div>
+
+                <div class="quiz-field">
+                  <label for="quiz-mode">Exam Mode</label>
+                  <select id="quiz-mode">
+                    <option value="PYQ Sprint">PYQ Sprint</option>
+                    <option value="Concept Builder">Concept Builder</option>
+                    <option value="Mock Test">Mock Test</option>
+                    <option value="Revision Blast">Revision Blast</option>
+                    <option value="Rapid Fire">Rapid Fire</option>
+                  </select>
+                </div>
+
+                <div class="quiz-field">
+                  <label for="num-questions">Number of Questions</label>
+                  <input
+                    type="number"
+                    id="num-questions"
+                    min="1"
+                    max="20"
+                    value="5"
+                  />
+                </div>
+
+                <button type="submit" class="btn quiz-submit">
+                  Generate Quiz
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz-results">
+        <div class="container">
+          <div id="quiz-output" class="quiz-output" aria-live="polite">
+            <div class="quiz-placeholder">
+              <h3>Ready when you are</h3>
+              <p>
+                Enter a topic and click Generate Quiz to create your custom
+                practice set.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/quiz.js?v=20260306"></script>
+    <script src="js/site-enhancements.js?v=20260306"></script>
+  </body>
+</html>

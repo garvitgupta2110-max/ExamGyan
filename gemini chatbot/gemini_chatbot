@@ -1,0 +1,18 @@
+import google.generativeai as genai
+
+# 🔑 Apna Gemini API key yahan daalo
+genai.configure("AIzaSyD1xpM1ibE8Wdc1K1vjuBLSQEx8laFB3SM")
+
+model = genai.GenerativeModel("gemini-pro")
+
+print("🤖 Gemini Chatbot ready (exit likho band karne ke liye)\n")
+
+while True:
+    user_input = input("You: ")
+
+    if user_input.lower() == "exit":
+        print("Chatbot: Bye 👋")
+        break
+
+    response = model.generate_content(user_input)
+    print("Chatbot:", response.text)

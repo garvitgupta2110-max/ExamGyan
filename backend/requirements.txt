@@ -1,0 +1,8 @@
+flask
+flask-pymongo
+flask-bcrypt
+flask-cors
+python-dotenv
+google-generativeai
+pytest
+dnspython

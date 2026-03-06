@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile – Exam Gyan</title>
+    <meta name="description" content="Your Exam Gyan profile and activity" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+      * {
+        transition: all 0.3s ease;
+      }
+
+      .profile-wrapper {
+        background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
+        min-height: 100vh;
+        padding: 30px 20px;
+      }
+
+      .profile-container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* Profile Hero Section */
+      .profile-hero {
+        background: var(--hero-gradient);
+        border-radius: var(--radius);
+        padding: 40px;
+        color: white;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(var(--accent-rgb), 0.2);
+      }
+
+      .profile-hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+      }
+
+      .profile-hero-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        overflow: hidden;
+        border: 3px solid white;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        flex-shrink: 0;
+      }
+
+      .profile-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .profile-info {
+        flex: 1;
+      }
+
+      .profile-info h1 {
+        font-size: 36px;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+        font-family: var(--font-display);
+      }
+
+      .profile-info .email {
+        font-size: 16px;
+        opacity: 0.95;
+        margin-bottom: 12px;
+      }
+
+      .profile-info .join-date {
+        font-size: 14px;
+        opacity: 0.85;
+      }
+
+      .profile-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .profile-btn {
+        padding: 10px 24px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid white;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .profile-btn:hover {
+        background: white;
+        color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Stats Grid */
+      .stats-section {
+        margin-bottom: 40px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--hero-gradient);
+      }
+
+      .stat-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.1);
+        transform: translateY(-4px);
+      }
+
+      .stat-icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+      }
+
+      .stat-number {
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 8px;
+        font-family: var(--font-display);
+      }
+
+      .stat-label {
+        font-size: 14px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+      }
+
+      .stat-description {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 8px;
+      }
+
+      /* Tab Navigation */
+      .profile-tabs {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 30px;
+        border-bottom: 2px solid var(--border);
+        overflow-x: auto;
+        padding-bottom: 0;
+      }
+
+      .profile-tabs::-webkit-scrollbar {
+        height: 4px;
+      }
+
+      .profile-tabs::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+
+      .profile-tabs::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 4px;
+      }
+
+      .tab-btn {
+        padding: 12px 20px;
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        font-size: 14px;
+        white-space: nowrap;
+        position: relative;
+        bottom: -2px;
+      }
+
+      .tab-btn:hover {
+        color: var(--text);
+      }
+
+      .tab-btn.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+
+      /* Section Cards */
+      .profile-section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 30px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      }
+
+      .profile-section h2 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 24px 0;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--border);
+      }
+
+      .section-icon {
+        font-size: 24px;
+      }
+
+      /* Login Methods */
+      .method-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .method-card {
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .method-card.active {
+        border-color: var(--accent);
+        background: rgba(var(--accent-rgb), 0.05);
+      }
+
+      .method-card.active::after {
+        content: "✓";
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        width: 24px;
+        height: 24px;
+        background: var(--accent);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      .method-name {
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+
+      .method-count {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      /* Login History */
+      .login-history {
+        max-height: 500px;
+        overflow-y: auto;
+      }
+
+      .login-history::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .login-history::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+
+      .login-history::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+
+      .login-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        margin-bottom: 12px;
+        background: var(--bg);
+        transition: all 0.3s ease;
+      }
+
+      .login-item:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(var(--accent-rgb), 0.05) 0%,
+          rgba(14, 165, 233, 0.05) 100%
+        );
+        border-color: rgba(var(--accent-rgb), 0.2);
+      }
+
+      .login-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .login-details {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .login-method {
+        display: inline-block;
+        padding: 6px 12px;
+        background: var(--accent);
+        color: white;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .login-method.google {
+        background: #4285f4;
+      }
+
+      .login-method.email {
+        background: var(--accent);
+      }
+
+      .login-method.github {
+        background: #333;
+      }
+
+      .login-time {
+        color: var(--text-muted);
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        text-align: right;
+      }
+
+      .login-date {
+        font-weight: 600;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      /* Badges Section */
+      .badges-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .badge {
+        text-align: center;
+        padding: 16px;
+        background: var(--bg);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .badge:hover {
+        transform: scale(1.05);
+        border-color: var(--accent);
+        box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.2);
+      }
+
+      .badge-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      .badge-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .badge-unlocked {
+        opacity: 1;
+      }
+
+      .badge-locked {
+        opacity: 0.5;
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--text-muted);
+      }
+
+      .empty-state-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+
+      .empty-state p {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      /* Action Buttons */
+      .profile-actions-footer {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .logout-btn {
+        padding: 12px 24px;
+        background: #ef4444;
+        color: white;
+        border: none;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        flex: 1;
+      }
+
+      .logout-btn:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+      }
+
+      .edit-profile-btn {
+        padding: 12px 24px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        flex: 1;
+      }
+
+      .edit-profile-btn:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.3);
+      }
+
+      .loading {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-muted);
+      }
+
+      .loading::after {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid var(--border);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-left: 10px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error-message {
+        padding: 16px;
+        background: rgba(239, 68, 68, 0.1);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: var(--radius-sm);
+        margin-bottom: 24px;
+        border-left: 4px solid #ef4444;
+      }
+
+      @media (max-width: 768px) {
+        .profile-hero {
+          padding: 24px;
+        }
+
+        .profile-hero-content {
+          flex-direction: column;
+          text-align: center;
+          gap: 20px;
+        }
+
+        .profile-avatar {
+          width: 100px;
+          height: 100px;
+          font-size: 40px;
+        }
+
+        .profile-info h1 {
+          font-size: 24px;
+        }
+
+        .profile-actions {
+          flex-direction: column;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .method-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-tabs {
+          gap: 8px;
+        }
+
+        .tab-btn {
+          padding: 10px 16px;
+          font-size: 13px;
+        }
+
+        .profile-section h2 {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="home.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="home.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="user-profile.html" class="active">Profile</a>
+          <a href="#" id="logout-link" class="logout-link">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="profile-wrapper">
+      <div class="profile-container">
+        <div id="errorMessage"></div>
+        <div id="profileContent" class="loading"></div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      async function loadProfile() {
+        const container = document.getElementById("profileContent");
+        const errorMsg = document.getElementById("errorMessage");
+
+        if (!AuthAPI.isAuthenticated()) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        try {
+          const [profileRes, activityRes] = await Promise.all([
+            AuthAPI.getUserProfile(),
+            AuthAPI.getUserActivity(),
+          ]);
+
+          const user = profileRes.user;
+          const activity = activityRes.activity;
+
+          // Format date
+          const formatDate = (date) => {
+            return new Date(date).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+          };
+
+          const formatDateShort = (date) => {
+            return new Date(date).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+            });
+          };
+
+          const formatTime = (date) => {
+            return new Date(date).toLocaleTimeString("en-US", {
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+          };
+
+          let html = `
+          <!-- Profile Hero -->
+          <div class="profile-hero">
+            <div class="profile-hero-content">
+              <div class="profile-avatar">
+                ${
+                  user.profilePicture
+                    ? `<img src="${user.profilePicture}" alt="${user.name}">`
+                    : user.name.charAt(0).toUpperCase()
+                }
+              </div>
+              <div class="profile-info">
+                <h1>${user.name}</h1>
+                <p class="email">📧 ${user.email}</p>
+                <p class="join-date">📅 Joined ${formatDate(user.createdAt)}</p>
+                <div class="profile-actions">
+                  <button class="profile-btn">Edit Profile</button>
+                  <button class="profile-btn">Settings</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-section">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon">🔓</div>
+                <div class="stat-number">${activity.totalLogins}</div>
+                <div class="stat-label">Total Logins</div>
+                <div class="stat-description">Across all devices</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">📍</div>
+                <div class="stat-number">${activity.loginsToday}</div>
+                <div class="stat-label">Today</div>
+                <div class="stat-description">Session count</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-number">${activity.loginsThisWeek}</div>
+                <div class="stat-label">This Week</div>
+                <div class="stat-description">${activity.loginsThisMonth} this month</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="profile-tabs">
+            <button class="tab-btn active" onclick="switchTab('activity')">📈 Activity</button>
+            <button class="tab-btn" onclick="switchTab('methods')">🔑 Login Methods</button>
+            <button class="tab-btn" onclick="switchTab('history')">📜 History</button>
+            <button class="tab-btn" onclick="switchTab('achievements')">🏆 Achievements</button>
+          </div>
+
+          <!-- Activity Tab -->
+          <div id="activity-tab" class="tab-content">
+            <div class="profile-section">
+              <h2><span class="section-icon">📈</span> Activity Summary</h2>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                <div style="padding: 16px; background: var(--bg); border-radius: var(--radius-sm); border-left: 4px solid var(--accent);">
+                  <p style="color: var(--text-muted); font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; font-weight: 600;">Last Login</p>
+                  <p style="color: var(--text); font-size: 16px; font-weight: 700; margin: 0;">
+                    ${activity.lastLogin ? formatDate(activity.lastLogin) : "Never"}
+                  </p>
+                </div>
+                <div style="padding: 16px; background: var(--bg); border-radius: var(--radius-sm); border-left: 4px solid #10b981;">
+                  <p style="color: var(--text-muted); font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; font-weight: 600;">This Month</p>
+                  <p style="color: var(--text); font-size: 16px; font-weight: 700; margin: 0;">${activity.loginsThisMonth} logins</p>
+                </div>
+                <div style="padding: 16px; background: var(--bg); border-radius: var(--radius-sm); border-left: 4px solid #f59e0b;">
+                  <p style="color: var(--text-muted); font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; font-weight: 600;">Account Age</p>
+                  <p style="color: var(--text); font-size: 16px; font-weight: 700; margin: 0;">${Math.floor((new Date() - new Date(user.createdAt)) / (1000 * 60 * 60 * 24))} days</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Methods Tab -->
+          <div id="methods-tab" class="tab-content" style="display: none;">
+            <div class="profile-section">
+              <h2><span class="section-icon">🔑</span> Login Methods</h2>
+              <p style="color: var(--text-muted); margin-bottom: 20px;">Methods you've used to access your account</p>
+              <div class="method-grid">
+                ${Object.entries(activity.loginsByMethod)
+                  .map(
+                    ([method, count]) => `
+                  <div class="method-card ${user.loginMethods.includes(method) ? "active" : ""}">
+                    <div style="font-size: 32px; margin-bottom: 8px;">
+                      ${method === "google" ? "🔵" : method === "github" ? "⚫" : "📧"}
+                    </div>
+                    <div class="method-name">${method.charAt(0).toUpperCase() + method.slice(1)}</div>
+                    <div class="method-count">${count} login${count > 1 ? "s" : ""}</div>
+                  </div>
+                `,
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- History Tab -->
+          <div id="history-tab" class="tab-content" style="display: none;">
+            <div class="profile-section">
+              <h2><span class="section-icon">📜</span> Recent Login History</h2>
+              <p style="color: var(--text-muted); margin-bottom: 20px;">Your last 10 login sessions</p>
+              ${
+                activity.recentLogins.length > 0
+                  ? `
+                <div class="login-history">
+                  ${activity.recentLogins
+                    .map(
+                      (login, idx) => `
+                    <div class="login-item">
+                      <div class="login-details">
+                        <span class="login-method ${login.method}">${login.method}</span>
+                        <div>
+                          <div style="color: var(--text); font-weight: 500; font-size: 14px;">Login #${activity.recentLogins.length - idx}</div>
+                          <div style="color: var(--text-muted); font-size: 12px;">${formatDate(login.timestamp)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  `,
+                    )
+                    .join("")}
+                </div>
+              `
+                  : `
+                <div class="empty-state">
+                  <div class="empty-state-icon">📭</div>
+                  <p>No login history available</p>
+                </div>
+              `
+              }
+            </div>
+          </div>
+
+          <!-- Achievements Tab -->
+          <div id="achievements-tab" class="tab-content" style="display: none;">
+            <div class="profile-section">
+              <h2><span class="section-icon">🏆</span> Achievements & Badges</h2>
+              <p style="color: var(--text-muted); margin-bottom: 20px;">Unlock badges by using Exam Gyan features</p>
+              <div class="badges-section">
+                <div class="badge badge-unlocked" title="Made your first login">
+                  <div class="badge-icon">🎉</div>
+                  <div class="badge-name">Welcome</div>
+                </div>
+                <div class="badge ${activity.totalLogins >= 5 ? "badge-unlocked" : "badge-locked"}" title="Login 5 times (${activity.totalLogins}/5)">
+                  <div class="badge-icon">📈</div>
+                  <div class="badge-name">Regular</div>
+                </div>
+                <div class="badge ${activity.totalLogins >= 20 ? "badge-unlocked" : "badge-locked"}" title="Login 20 times (${Math.min(activity.totalLogins, 20)}/20)">
+                  <div class="badge-icon">⭐</div>
+                  <div class="badge-name">Super Active</div>
+                </div>
+                <div class="badge ${activity.loginsThisWeek >= 7 ? "badge-unlocked" : "badge-locked"}" title="Login daily for a week (${Math.min(activity.loginsThisWeek, 7)}/7)">
+                  <div class="badge-icon">🔥</div>
+                  <div class="badge-name">On Fire</div>
+                </div>
+                <div class="badge badge-unlocked" title="Complete your profile">
+                  <div class="badge-icon">👤</div>
+                  <div class="badge-name">Profile</div>
+                </div>
+                <div class="badge badge-locked" title="Coming soon">
+                  <div class="badge-icon">🎯</div>
+                  <div class="badge-name">Explorer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="profile-section">
+            <div class="profile-actions-footer">
+              <button class="edit-profile-btn">⚙️ Account Settings</button>
+              <button class="logout-btn" id="logout-footer">🚪 Logout</button>
+            </div>
+          </div>
+        `;
+
+          container.innerHTML = html;
+
+          // Set up tab switching
+          window.switchTab = function (tabName) {
+            document
+              .querySelectorAll(".tab-content")
+              .forEach((tab) => (tab.style.display = "none"));
+            document.getElementById(tabName + "-tab").style.display = "block";
+
+            document
+              .querySelectorAll(".tab-btn")
+              .forEach((btn) => btn.classList.remove("active"));
+            event.target.classList.add("active");
+          };
+
+          // Set up logout button
+          document
+            .getElementById("logout-footer")
+            .addEventListener("click", logout);
+        } catch (error) {
+          errorMsg.innerHTML = `<div class="error-message">⚠️ ${error.message}</div>`;
+          console.error("Error loading profile:", error);
+        }
+      }
+
+      async function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          try {
+            await AuthAPI.logout();
+            window.location.href = "login.html";
+          } catch (error) {
+            console.error("Logout error:", error);
+            AuthAPI.clearToken();
+            window.location.href = "login.html";
+          }
+        }
+      }
+
+      // Logout handler for nav
+      document.getElementById("logout-link")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        logout();
+      });
+
+      // Load profile on page load
+      window.addEventListener("load", loadProfile);
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>
+

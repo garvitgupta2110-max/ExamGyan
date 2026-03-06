@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – Exam Gyan</title>
+    <meta name="description" content="Login to your Exam Gyan account" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+      .login-container {
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
+        padding: 20px;
+      }
+
+      .login-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 48px 40px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: var(--shadow);
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .login-header .logo {
+        font-size: 28px;
+        font-weight: 700;
+        font-family: var(--font-display);
+        color: var(--text);
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+
+      .login-header .logo span {
+        color: var(--accent);
+      }
+
+      .login-header h1 {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+
+      .login-header p {
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        color: var(--text);
+        font-weight: 500;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 16px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        transition: all 0.2s ease;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
+      }
+
+      .form-group input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        font-size: 14px;
+      }
+
+      .form-options label {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        color: var(--text-muted);
+        cursor: pointer;
+      }
+
+      .form-options input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+        cursor: pointer;
+        accent-color: var(--accent);
+      }
+
+      .form-options a {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .form-options a:hover {
+        color: var(--accent-hover);
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 12px 24px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: var(--font-sans);
+      }
+
+      .login-btn:hover {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.3);
+      }
+
+      .login-btn:active {
+        transform: translateY(0);
+      }
+
+      .login-footer {
+        text-align: center;
+        margin-top: 24px;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .login-footer a {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .login-footer a:hover {
+        color: var(--accent-hover);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        margin: 28px 0;
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .divider span {
+        padding: 0 12px;
+      }
+
+      .social-login {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .social-btn {
+        padding: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: var(--font-sans);
+        font-weight: 500;
+      }
+
+      .social-btn:hover {
+        background: var(--surface-hover);
+        border-color: var(--accent);
+      }
+
+      /* Google Sign-In button styling */
+      #g_id_onload {
+        margin-bottom: 12px;
+      }
+
+      .g_id_signin {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Override Google button size to fit in social-login grid */
+      .g_id_signin div[rol="button"] {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .error-message {
+        display: none;
+        background: rgba(239, 68, 68, 0.1);
+        color: #fca5a5;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .success-message {
+        display: none;
+        background: rgba(34, 197, 94, 0.1);
+        color: #86efac;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      .success-message.show {
+        display: block;
+      }
+
+      /* Password toggle button */
+      .password-group {
+        position: relative;
+        width: 100%;
+      }
+
+      .password-group input {
+        padding-right: 40px;
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 18px;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.2s ease;
+      }
+
+      .password-toggle:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 480px) {
+        .login-box {
+          padding: 36px 24px;
+        }
+
+        .login-header h1 {
+          font-size: 20px;
+        }
+
+        .social-login {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+      const GOOGLE_CLIENT_ID =
+        "23430400075-4jp1d3og3q3ioqn35pg2ff4em2q97ij7.apps.googleusercontent.com";
+      let googleIdentityInitialized = false;
+      let googleButtonRetryCount = 0;
+      const MAX_GOOGLE_BUTTON_RETRIES = 20;
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="exams.html">All Exams</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="login-container">
+        <div class="login-box">
+          <div class="login-header">
+            <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+            <h1>Welcome Back</h1>
+            <p>Sign in to your account to continue</p>
+          </div>
+
+          <div class="error-message" id="errorMessage"></div>
+          <div class="success-message" id="successMessage"></div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-group">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  required
+                  autocomplete="current-password"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  id="passwordToggle"
+                  tabindex="-1"
+                >
+                  👁️
+                </button>
+              </div>
+            </div>
+
+            <div class="form-options">
+              <label>
+                <input type="checkbox" name="remember" id="remember" />
+                Remember me
+              </label>
+              <a href="#forgot-password">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Sign In</button>
+          </form>
+
+          <div class="divider">
+            <span>OR</span>
+          </div>
+
+          <div class="social-login" id="socialLoginContainer">
+            <div id="googleSignInButton"></div>
+            <button
+              type="button"
+              class="social-btn"
+              onclick="handleSocialLogin('github')"
+            >
+              GitHub
+            </button>
+          </div>
+          <div
+            class="error-message"
+            id="googleConfigMessage"
+            style="display: none"
+          >
+            ⚠️ Google Sign-In not configured. Use email & password or see
+            <strong>GOOGLE_OAUTH_QUICK_START.md</strong> for setup.
+          </div>
+
+          <div class="login-footer">
+            Don't have an account? <a href="#signup">Create one</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+      // Check if user has accepted terms - if not, redirect to terms page
+      if (!localStorage.getItem("termsAccepted")) {
+        window.location.href = "accept-terms.html";
+      }
+
+      const loginForm = document.getElementById("loginForm");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const passwordToggle = document.getElementById("passwordToggle");
+      const rememberInput = document.getElementById("remember");
+      const errorMsg = document.getElementById("errorMessage");
+      const successMsg = document.getElementById("successMessage");
+      const loginBtn = loginForm.querySelector(".login-btn");
+
+      // Password toggle handler
+      passwordToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        const type =
+          passwordInput.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+        passwordInput.setAttribute("type", type);
+        passwordToggle.textContent =
+          type === "password" ? "👁️" : "👁️‍🗨️";
+      });
+
+      // Login form handler
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const remember = rememberInput.checked;
+
+        // Reset messages
+        errorMsg.classList.remove("show");
+        successMsg.classList.remove("show");
+
+        // Validation
+        if (!email || !password) {
+          errorMsg.textContent = "Please fill in all fields";
+          errorMsg.classList.add("show");
+          return;
+        }
+
+        // Disable submit button and show loading state
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Signing in...";
+
+        try {
+          // Call backend API
+          const response = await AuthAPI.login(email, password, remember);
+
+          // Show success message
+          successMsg.textContent = "✓ Login successful! Redirecting...";
+          successMsg.classList.add("show");
+
+          // Redirect after 1.5 seconds
+          setTimeout(() => {
+            window.location.href = "home.html";
+          }, 1500);
+        } catch (error) {
+          // Show error message
+          errorMsg.textContent =
+            error.message || "Login failed. Please try again.";
+          errorMsg.classList.add("show");
+
+          // Re-enable submit button
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Sign In";
+        }
+      });
+
+      // Initialize Google Sign-In button if Client ID is valid
+      function initializeGoogleButton() {
+        const configMsg = document.getElementById("googleConfigMessage");
+        const googleButtonContainer =
+          document.getElementById("googleSignInButton");
+
+        if (
+          !GOOGLE_CLIENT_ID ||
+          GOOGLE_CLIENT_ID === "YOUR_GOOGLE_CLIENT_ID_HERE"
+        ) {
+          if (configMsg) {
+            configMsg.style.display = "block";
+            configMsg.textContent =
+              "Google Sign-In not configured. Use email and password or see GOOGLE_OAUTH_QUICK_START.md for setup.";
+          }
+          return;
+        }
+
+        const googleIdentity = window.google?.accounts?.id;
+        if (!googleIdentity) {
+          if (googleButtonRetryCount < MAX_GOOGLE_BUTTON_RETRIES) {
+            googleButtonRetryCount += 1;
+            setTimeout(initializeGoogleButton, 300);
+            return;
+          }
+
+          if (configMsg) {
+            configMsg.style.display = "block";
+            configMsg.textContent =
+              "Google Sign-In is unavailable right now. Refresh and check internet or ad-block settings.";
+          }
+          return;
+        }
+
+        googleButtonRetryCount = 0;
+
+        if (!googleIdentityInitialized) {
+          googleIdentity.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleSignIn,
+          });
+          googleIdentityInitialized = true;
+        }
+
+        if (googleButtonContainer) {
+          googleButtonContainer.innerHTML = "";
+          googleIdentity.renderButton(googleButtonContainer, {
+            theme: "outline",
+            size: "large",
+            width: "100%",
+          });
+        }
+
+        if (configMsg) {
+          configMsg.style.display = "none";
+        }
+      }
+
+      // Google Sign-In handler
+      async function handleGoogleSignIn(response) {
+        if (!response.credential) {
+          errorMsg.textContent = "Google login failed";
+          errorMsg.classList.add("show");
+          return;
+        }
+
+        errorMsg.classList.remove("show");
+        successMsg.classList.remove("show");
+
+        // Disable form and show loading state
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Signing in...";
+
+        try {
+          // Send token to backend
+          const result = await AuthAPI.googleLogin(response.credential);
+
+          // Show success message
+          successMsg.textContent = "✓ Login successful! Redirecting...";
+          successMsg.classList.add("show");
+
+          // Redirect after 1.5 seconds
+          setTimeout(() => {
+            window.location.href = "home.html";
+          }, 1500);
+        } catch (error) {
+          // Show error message
+          errorMsg.textContent =
+            error.message || "Google login failed. Please try again.";
+          errorMsg.classList.add("show");
+
+          // Re-enable submit button
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Sign In";
+        }
+      }
+
+      // Social login handler (GitHub)
+      function handleSocialLogin(provider) {
+        if (provider === "github") {
+          // GitHub OAuth - you'll need to set up GitHub OAuth app
+          const clientId = "YOUR_GITHUB_CLIENT_ID_HERE";
+          const redirectUri = `${window.location.origin}/oauth/github/callback`;
+          const githubAuthUrl = `https://github.com/login/oauth/authorize?client_id=${clientId}&redirect_uri=${redirectUri}`;
+          window.location.href = githubAuthUrl;
+        } else {
+          errorMsg.textContent = `${provider.charAt(0).toUpperCase() + provider.slice(1)} login coming soon!`;
+          errorMsg.classList.add("show");
+          setTimeout(() => {
+            errorMsg.classList.remove("show");
+          }, 3000);
+        }
+      }
+
+      // Forgot password handler
+      document.addEventListener("click", function (e) {
+        if (e.target.getAttribute("href") === "#forgot-password") {
+          e.preventDefault();
+          const email = prompt("Enter your email address:");
+          if (email) {
+            handleForgotPassword(email);
+          }
+        }
+        if (e.target.getAttribute("href") === "#signup") {
+          e.preventDefault();
+          window.location.href = "signup.html"; // You'll need to create this page
+        }
+      });
+
+      // Forgot password handler
+      async function handleForgotPassword(email) {
+        try {
+          const response = await AuthAPI.forgotPassword(email);
+          successMsg.textContent =
+            "✓ Check your email for password reset instructions";
+          successMsg.classList.add("show");
+          setTimeout(() => {
+            successMsg.classList.remove("show");
+          }, 5000);
+        } catch (error) {
+          errorMsg.textContent = error.message || "Failed to process request";
+          errorMsg.classList.add("show");
+          setTimeout(() => {
+            errorMsg.classList.remove("show");
+          }, 5000);
+        }
+      }
+
+      // Check if user is already logged in and initialize Google button
+      window.addEventListener("load", async function () {
+        // Initialize Google Sign-In button
+        initializeGoogleButton();
+
+        if (AuthAPI.isAuthenticated()) {
+          try {
+            await AuthAPI.verifyToken();
+            // User is already logged in, redirect to home
+            window.location.href = "home.html";
+          } catch (error) {
+            // Token is invalid, user needs to log in again
+            AuthAPI.clearToken();
+          }
+        }
+      });
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>
+

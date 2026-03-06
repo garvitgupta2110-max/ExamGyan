@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home – Exam Gyan</title>
+    <meta
+      name="description"
+      content="Welcome to Exam Gyan - Your gateway to entrance exams worldwide"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+      .home-hero {
+        background: var(--hero-gradient);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        min-height: 500px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .home-hero h1 {
+        font-size: 56px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-family: var(--font-display);
+      }
+
+      .home-hero p {
+        font-size: 20px;
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        line-height: 1.6;
+      }
+
+      .welcome-user {
+        margin-top: 20px;
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .hero-btn {
+        padding: 14px 32px;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .hero-btn-primary {
+        background: white;
+        color: var(--accent);
+      }
+
+      .hero-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .hero-btn-secondary {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid white;
+      }
+
+      .hero-btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .home-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 40px;
+        text-align: center;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 60px;
+      }
+
+      .feature-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 32px 24px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--accent);
+        box-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.1);
+      }
+
+      .feature-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+
+      .feature-card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+
+      .feature-card p {
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .stats-section {
+        background: var(--hero-gradient);
+        color: white;
+        padding: 60px 20px;
+        margin: 60px 0;
+        border-radius: var(--radius);
+        text-align: center;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .stat-item h4 {
+        font-size: 36px;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+      }
+
+      .stat-item p {
+        font-size: 14px;
+        opacity: 0.9;
+        margin: 0;
+      }
+
+      .cta-section {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 60px 40px;
+        text-align: center;
+        margin: 60px 0;
+      }
+
+      .cta-section h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 16px;
+      }
+
+      .cta-section p {
+        font-size: 18px;
+        color: var(--text-muted);
+        margin-bottom: 30px;
+      }
+
+      .cta-btn {
+        background: var(--accent);
+        color: white;
+        padding: 14px 40px;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .cta-btn:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px);
+      }
+
+      .recent-activity {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 32px;
+        margin-bottom: 40px;
+      }
+
+      .activity-item {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .activity-item:last-child {
+        border-bottom: none;
+      }
+
+      .activity-time {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .activity-text {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      @media (max-width: 768px) {
+        .home-hero h1 {
+          font-size: 36px;
+        }
+
+        .home-hero p {
+          font-size: 16px;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .section-title {
+          font-size: 24px;
+        }
+
+        .stats-section {
+          padding: 40px 20px;
+        }
+
+        .cta-section {
+          padding: 40px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="home.html" class="active">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="user-profile.html" id="profile-link" class="profile-link"
+            >Profile</a
+          >
+          <a href="#" id="logout-link" class="logout-link">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="home-hero">
+      <h1>Welcome to Exam Gyan! 🎓</h1>
+      <p id="greeting">
+        Discover and apply for entrance exams worldwide. Your journey to success
+        starts here.
+      </p>
+      <div class="hero-buttons">
+        <a href="exams.html" class="hero-btn hero-btn-primary">Explore Exams</a>
+        <a href="user-profile.html" class="hero-btn hero-btn-secondary"
+          >View Profile</a
+        >
+      </div>
+    </div>
+
+    <div class="home-content">
+      <!-- Features Section -->
+      <div style="margin-bottom: 60px">
+        <h2 class="section-title">Why Choose Exam Gyan?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Comprehensive Database</h3>
+            <p>
+              Access information about entrance exams from around the world
+              including JEE, NEET, CAT, SAT, GRE, and more.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Expert Guidance</h3>
+            <p>
+              Get insights from our AI chatbot Gyaani who can answer your
+              questions about exam preparation and selection.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>Global Opportunities</h3>
+            <p>
+              Explore exams from India and across the world. Find the perfect
+              exam that matches your goals and aspirations.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Track Your Progress</h3>
+            <p>
+              Monitor your exam applications and keep track of important dates
+              and deadlines in one place.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure & Private</h3>
+            <p>
+              Your data is encrypted and protected with industry-standard
+              security measures for your peace of mind.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Quick Access</h3>
+            <p>
+              Save your favorite exams and get instant access to application
+              links and requirement details.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <div class="stats-section">
+        <h2 style="margin: 0 0 16px 0">Trusted by Thousands of Students</h2>
+        <p style="margin: 0">Join our growing community of exam aspirants</p>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h4>500+</h4>
+            <p>Exams Listed</p>
+          </div>
+          <div class="stat-item">
+            <h4>10K+</h4>
+            <p>Active Users</p>
+          </div>
+          <div class="stat-item">
+            <h4>50+</h4>
+            <p>Countries</p>
+          </div>
+          <div class="stat-item">
+            <h4>24/7</h4>
+            <p>AI Support</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Section -->
+      <div style="margin-bottom: 40px">
+        <h2 class="section-title">Your Recent Activity</h2>
+        <div class="recent-activity">
+          <div class="activity-item">
+            <div class="activity-time">Today at 10:30 AM</div>
+            <div class="activity-text">
+              ✅ Successfully logged in to Exam Gyan
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-time">Yesterday</div>
+            <div class="activity-text">
+              📌 Saved JEE Main to your bookmarks
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-time">3 days ago</div>
+            <div class="activity-text">
+              💬 Chatted with Gyaani about NEET preparation
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-time">1 week ago</div>
+            <div class="activity-text">🎓 Profile created successfully</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="cta-section">
+        <h2>Ready to Find Your Perfect Exam?</h2>
+        <p>
+          Explore our comprehensive database of entrance exams and take the next
+          step toward your dream.
+        </p>
+        <a href="exams.html" class="cta-btn">Browse All Exams</a>
+      </div>
+    </div>
+
+    <footer
+      style="
+        text-align: center;
+        padding: 30px 20px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        margin-top: 40px;
+      "
+    >
+      <p style="color: var(--text-muted); margin: 0 0 10px 0; font-size: 14px">
+        &copy; 2026 Exam Gyan. All rights reserved.
+      </p>
+      <p style="margin: 0; font-size: 12px">
+        <a
+          href="terms.html"
+          style="
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 20px;
+          "
+          >Terms & Conditions</a
+        >
+        <a
+          href="accept-terms.html"
+          style="
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 20px;
+          "
+          >Accept Terms</a
+        >
+        <a href="index.html" style="color: var(--accent); text-decoration: none"
+          >Privacy Policy</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      // Redirect to login if not authenticated
+      const token = localStorage.getItem("authToken");
+      if (!token) {
+        window.location.href = "login.html";
+      }
+
+      // Fetch and display user greeting
+      async function loadUserGreeting() {
+        try {
+          const response = await fetch("http://localhost:5001/api/auth/me", {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          });
+
+          if (response.ok) {
+            const user = await response.json();
+            const greeting = document.getElementById("greeting");
+            greeting.innerHTML = `Welcome back, <strong>${user.name || user.email.split("@")[0]}</strong>! Ready to explore your next opportunity?`;
+          }
+        } catch (err) {
+          console.error("Error loading user data:", err);
+        }
+      }
+
+      loadUserGreeting();
+
+      // Logout handler
+      document
+        .getElementById("logout-link")
+        .addEventListener("click", async (e) => {
+          e.preventDefault();
+          try {
+            await fetch("http://localhost:5001/api/auth/logout", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+              },
+            });
+          } catch (err) {
+            console.error("Logout error:", err);
+          }
+          localStorage.removeItem("authToken");
+          window.location.href = "index.html";
+        });
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>
+

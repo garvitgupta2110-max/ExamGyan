@@ -1,0 +1,91 @@
+/* Dark theme for Exam Gyan */
+
+body {
+  background: linear-gradient(120deg, #181c24 0%, #232946 100%);
+  color: #e0e6f7;
+}
+
+header.nav {
+  background: #232946;
+  box-shadow: 0 2px 12px 0 rgba(20, 24, 40, 0.18);
+  border-bottom: 1px solid #313a5a;
+}
+
+.logo span {
+  color: #a5b4fc;
+}
+
+.section-title {
+  color: #a5b4fc;
+}
+
+.exam-card {
+  background: #232946;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px 0 rgba(20, 24, 40, 0.18);
+  border: 1px solid #313a5a;
+}
+.exam-card:hover {
+  box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.18);
+  border-color: #a5b4fc;
+}
+.exam-card-header h3 {
+  color: #a5b4fc;
+}
+.exam-card-header .exam-country {
+  background: #6366f1;
+  color: #fff;
+}
+.exam-meta {
+  color: #a5b4fc;
+}
+.btn,
+.btn-outline {
+  border-radius: 8px;
+  font-weight: 600;
+}
+.btn {
+  background: linear-gradient(90deg, #6366f1 0%, #818cf8 100%);
+  color: #fff;
+  border: none;
+}
+.btn:hover {
+  background: linear-gradient(90deg, #3730a3 0%, #6366f1 100%);
+  color: #fff;
+}
+.btn-outline {
+  background: #232946;
+  color: #a5b4fc;
+  border: 2px solid #a5b4fc;
+}
+.btn-outline:hover {
+  background: #a5b4fc;
+  color: #232946;
+}
+.exam-grid {
+  background: none;
+}
+footer.footer {
+  background: #181c24;
+  color: #a5b4fc;
+}
+
+input,
+select,
+textarea {
+  background: #181c24;
+  color: #e0e6f7;
+  border: 1px solid #313a5a;
+}
+
+@media (max-width: 700px) {
+  .section-title {
+    font-size: 1.3rem;
+  }
+  .exam-card {
+    padding: 1em;
+  }
+  .exam-grid {
+    grid-template-columns: 1fr;
+  }
+}

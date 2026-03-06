@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1770710203188",
+    "userId": "1770710203184",
+    "method": "email",
+    "timestamp": "2026-02-10T07:56:43.188Z",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+    "successful": true
+  },
+  {
+    "id": "1770710435703",
+    "userId": "1770710203184",
+    "method": "email",
+    "timestamp": "2026-02-10T08:00:35.703Z",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15",
+    "successful": true
+  }
+]
