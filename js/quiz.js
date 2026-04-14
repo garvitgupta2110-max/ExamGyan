@@ -1,4 +1,4 @@
-﻿// Quiz page logic with retry-aware networking and live connectivity state
+// Quiz page logic with retry-aware networking and live connectivity state
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("quiz-form");
@@ -12,16 +12,121 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   if (!form || !output) return;
 
+  const progressPanel = document.getElementById("quiz-progress");
+  const progressAttemptedEl = document.getElementById(
+    "quiz-progress-attempted",
+  );
+  const progressCorrectEl = document.getElementById("quiz-progress-correct");
+  const progressWrongEl = document.getElementById("quiz-progress-wrong");
+  const progressAccuracyEl = document.getElementById("quiz-progress-accuracy");
+  const progressFillEl = document.getElementById("quiz-progress-fill");
+  const progressMetaEl = document.getElementById("quiz-progress-meta");
+  const progressNoteEl = document.getElementById("quiz-progress-note");
+
   const submitButton = form.querySelector('button[type="submit"]');
   const defaultButtonText = submitButton
     ? submitButton.textContent
     : "Generate Quiz";
-  const API_BASE =
-    window.location.port === "5001"
-      ? ""
-      : `${window.location.protocol}//${window.location.hostname}:5001`;
+  const API_BASE = (
+    window.EXAMGYAN_API_BASE ||
+    (window.location.port === "5001"
+      ? window.location.origin
+      : "http://localhost:5001")
+  ).replace(/\/$/, "");
+  const STORAGE_KEY = "examGyanQuizProgress";
+  const MAX_SESSIONS = 12;
+  let activeSessionId = null;
+  let activeSession = null;
+
+  // Timer & Anti-Cheat State
+  let timerInterval = null;
+  let timeRemainingInSeconds = 0;
+  let isExamActive = false;
+  let cheatWarnings = 0;
+  const MAX_CHEAT_WARNINGS = 3;
+
+  const timerBar = document.getElementById("exam-timer-bar");
+  const timerDisplay = document.getElementById("exam-timer-display");
+  const forceSubmitBtn = document.getElementById("btn-force-submit");
+  if (timerBar) {
+    timerBar.style.display = "none";
+  }
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const getSafeNumber = (value) => {
+    const numberValue = Number(value);
+    return Number.isFinite(numberValue) ? numberValue : 0;
+  };
+
+  const buildBucket = () => ({
+    quizzes: 0,
+    questions: 0,
+    attempted: 0,
+    correct: 0,
+    wrong: 0,
+    skipped: 0,
+    ungraded: 0,
+  });
+
+  const buildEmptyProgress = () => ({
+    updatedAt: null,
+    totals: buildBucket(),
+    byCourse: {},
+    byDifficulty: {},
+    byMode: {},
+    sessions: [],
+  });
+
+  const loadProgress = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const base = buildEmptyProgress();
+      if (!raw) return base;
+      const parsed = JSON.parse(raw);
+      return {
+        ...base,
+        ...parsed,
+        totals: { ...base.totals, ...(parsed.totals || {}) },
+        byCourse: parsed.byCourse || {},
+        byDifficulty: parsed.byDifficulty || {},
+        byMode: parsed.byMode || {},
+        sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+      };
+    } catch (error) {
+      return buildEmptyProgress();
+    }
+  };
+
+  const saveProgress = (state) => {
+    const nextState = { ...state, updatedAt: new Date().toISOString() };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+    return nextState;
+  };
+
+  const getBucket = (collection, key) => {
+    if (!key) return null;
+    if (!collection[key]) {
+      collection[key] = buildBucket();
+    }
+    return collection[key];
+  };
+
+  const STATUS_COUNTS = {
+    correct: { attempted: 1, correct: 1 },
+    wrong: { attempted: 1, wrong: 1 },
+    skipped: { skipped: 1 },
+    ungraded: { ungraded: 1 },
+  };
+
+  const applyStatusDelta = (target, status, factor) => {
+    if (!target || !status || !STATUS_COUNTS[status]) return;
+    const delta = STATUS_COUNTS[status];
+    Object.keys(delta).forEach((key) => {
+      const nextValue = getSafeNumber(target[key]) + delta[key] * factor;
+      target[key] = Math.max(0, nextValue);
+    });
+  };
 
   const escapeHtml = (value) =>
     String(value ?? "")
@@ -88,6 +193,228 @@ document.addEventListener("DOMContentLoaded", () => {
     return options.findIndex(
       (option) => normalizeOptionText(option) === normalizedAnswer,
     );
+  };
+
+  const updateTimerDisplay = () => {
+    if (!timerDisplay) return;
+    const m = Math.floor(timeRemainingInSeconds / 60).toString().padStart(2, "0");
+    const s = (timeRemainingInSeconds % 60).toString().padStart(2, "0");
+    timerDisplay.textContent = `${m}:${s}`;
+    timerDisplay.style.color = timeRemainingInSeconds <= 30 ? "red" : "#ef4444";
+  };
+
+  const forceSubmitExam = (reason = "Time is up!") => {
+    isExamActive = false;
+    clearInterval(timerInterval);
+    if (timerBar) timerBar.style.display = "none";
+    
+    const answerButtons = output.querySelectorAll(".quiz-answer-btn");
+    answerButtons.forEach(btn => {
+      if (btn.getAttribute("aria-expanded") === "false") btn.click();
+    });
+
+    const optionButtons = output.querySelectorAll(".quiz-option-btn");
+    optionButtons.forEach(btn => {
+      btn.style.pointerEvents = "none";
+      btn.style.opacity = "0.7";
+    });
+
+    alert(`Exam Ended: ${reason}`);
+  };
+
+  const startTimer = (totalSeconds) => {
+    if (timerInterval) clearInterval(timerInterval);
+    timeRemainingInSeconds = totalSeconds;
+    isExamActive = true;
+    cheatWarnings = 0;
+    
+    if (timerBar) timerBar.style.display = "flex";
+    if (forceSubmitBtn) {
+      forceSubmitBtn.onclick = () => forceSubmitExam("Manually ended by user.");
+    }
+    
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeRemainingInSeconds--;
+      if (timeRemainingInSeconds <= 0) {
+        forceSubmitExam("Time is up!");
+      } else {
+        updateTimerDisplay();
+      }
+    }, 1000);
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (isExamActive && document.hidden) {
+      cheatWarnings++;
+      if (cheatWarnings >= MAX_CHEAT_WARNINGS) {
+        forceSubmitExam("Exam terminated due to repeated tab switching.");
+      } else {
+        alert(`Warning (${cheatWarnings}/${MAX_CHEAT_WARNINGS}): Switching tabs is not allowed during an active exam. Exam will terminate on next violation.`);
+      }
+    }
+  });
+
+  document.addEventListener("contextmenu", (e) => {
+    if (isExamActive && e.target.closest("#quiz-output")) e.preventDefault();
+  });
+
+  document.addEventListener("copy", (e) => {
+    if (isExamActive && e.target.closest("#quiz-output")) {
+      e.preventDefault();
+      alert("Copying is disabled during an active exam.");
+    }
+  });
+
+  const startProgressSession = (meta, totalQuestions) => {
+    if (!Number.isInteger(totalQuestions) || totalQuestions <= 0) return null;
+
+    const progress = loadProgress();
+    const session = {
+      id: `quiz-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      topic: meta?.topic || "Quiz Session",
+      course: meta?.course || "General",
+      difficulty: meta?.difficulty || "Medium",
+      format: meta?.format || "Standard",
+      mode: meta?.mode || "Practice",
+      totalQuestions,
+      questionStates: Array.from({ length: totalQuestions }, () => "pending"),
+      attempted: 0,
+      correct: 0,
+      wrong: 0,
+      skipped: 0,
+      ungraded: 0,
+    };
+
+    progress.totals.quizzes += 1;
+    progress.totals.questions += totalQuestions;
+
+    const courseBucket = getBucket(progress.byCourse, session.course);
+    const difficultyBucket = getBucket(progress.byDifficulty, session.difficulty);
+    const modeBucket = getBucket(progress.byMode, session.mode);
+
+    [courseBucket, difficultyBucket, modeBucket].forEach((bucket) => {
+      if (!bucket) return;
+      bucket.quizzes += 1;
+      bucket.questions += totalQuestions;
+    });
+
+    progress.sessions = [session, ...(progress.sessions || [])].slice(
+      0,
+      MAX_SESSIONS,
+    );
+
+    const saved = saveProgress(progress);
+    activeSessionId = session.id;
+    activeSession = saved.sessions.find((item) => item.id === session.id) || session;
+
+    if (progressPanel) {
+      progressPanel.hidden = false;
+    }
+    if (progressNoteEl) {
+      const note = `${session.topic} | ${session.course} | ${session.difficulty}`;
+      progressNoteEl.textContent = `Tracking: ${note}`;
+    }
+
+    updateProgressPanel();
+    return session;
+  };
+
+  const updateQuestionStatus = (questionIndex, status) => {
+    if (!activeSessionId || !Number.isInteger(questionIndex)) return;
+
+    const progress = loadProgress();
+    const session =
+      progress.sessions &&
+      progress.sessions.find((item) => item.id === activeSessionId);
+    if (!session || !Array.isArray(session.questionStates)) return;
+
+    const previousStatus = session.questionStates[questionIndex] || "pending";
+    if (previousStatus === status) return;
+
+    const courseBucket = getBucket(progress.byCourse, session.course);
+    const difficultyBucket = getBucket(progress.byDifficulty, session.difficulty);
+    const modeBucket = getBucket(progress.byMode, session.mode);
+
+    applyStatusDelta(session, previousStatus, -1);
+    applyStatusDelta(progress.totals, previousStatus, -1);
+    [courseBucket, difficultyBucket, modeBucket].forEach((bucket) =>
+      applyStatusDelta(bucket, previousStatus, -1),
+    );
+
+    if (status && status !== "pending") {
+      applyStatusDelta(session, status, 1);
+      applyStatusDelta(progress.totals, status, 1);
+      [courseBucket, difficultyBucket, modeBucket].forEach((bucket) =>
+        applyStatusDelta(bucket, status, 1),
+      );
+    }
+
+    session.questionStates[questionIndex] = status;
+    session.updatedAt = new Date().toISOString();
+
+    const saved = saveProgress(progress);
+    activeSession =
+      saved.sessions.find((item) => item.id === activeSessionId) || session;
+  };
+
+  const getQuestionStatus = (card) => {
+    if (!card) return "pending";
+    const optionButtons = getOptionButtons(card);
+    const hasOptions = optionButtons.length > 0;
+    const answerIndex = Number(card.dataset.answerIndex);
+
+    if (!hasOptions) {
+      const answerEl = card.querySelector(".quiz-answer");
+      return answerEl && !answerEl.hidden ? "ungraded" : "pending";
+    }
+
+    const selectedButton = optionButtons.find((btn) =>
+      btn.classList.contains("selected"),
+    );
+
+    if (selectedButton) {
+      const selectedIndex = Number(selectedButton.dataset.optionIndex);
+      if (Number.isInteger(answerIndex) && answerIndex >= 0) {
+        return selectedIndex === answerIndex ? "correct" : "wrong";
+      }
+      return "ungraded";
+    }
+
+    const answerEl = card.querySelector(".quiz-answer");
+    return answerEl && !answerEl.hidden ? "skipped" : "pending";
+  };
+
+  const updateProgressPanel = () => {
+    if (!progressPanel || !activeSession) return;
+    progressPanel.hidden = false;
+
+    const attempted = getSafeNumber(activeSession.attempted);
+    const correct = getSafeNumber(activeSession.correct);
+    const wrong = getSafeNumber(activeSession.wrong);
+    const total = getSafeNumber(activeSession.totalQuestions);
+    const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+    const completion = total ? Math.round((attempted / total) * 100) : 0;
+
+    if (progressAttemptedEl) progressAttemptedEl.textContent = attempted;
+    if (progressCorrectEl) progressCorrectEl.textContent = correct;
+    if (progressWrongEl) progressWrongEl.textContent = wrong;
+    if (progressAccuracyEl) progressAccuracyEl.textContent = `${accuracy}%`;
+    if (progressFillEl) progressFillEl.style.width = `${completion}%`;
+    if (progressMetaEl) {
+      progressMetaEl.textContent = `${attempted} of ${total} questions attempted`;
+    }
+  };
+
+  const syncQuestionProgress = (card) => {
+    if (!card || !activeSessionId) return;
+    const questionIndex = Number(card.dataset.questionIndex);
+    if (!Number.isInteger(questionIndex) || questionIndex < 0) return;
+    const status = getQuestionStatus(card);
+    updateQuestionStatus(questionIndex, status);
+    updateProgressPanel();
   };
 
   const parseQuestions = (quizText) => {
@@ -214,6 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
     });
     evaluateSelectedOption(card);
+    syncQuestionProgress(card);
   };
 
   const bindOptionButtons = () => {
@@ -303,6 +631,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const card = answerButton.closest(".quiz-card");
     evaluateSelectedOption(card);
+    syncQuestionProgress(card);
   });
 
   const syncCourseChips = () => {
@@ -405,6 +734,26 @@ document.addEventListener("DOMContentLoaded", () => {
       const warningLine = data.warning
         ? String(data.warning).split("\n")[0]
         : "";
+      const hasQuestions = Array.isArray(questions) && questions.length > 0;
+
+      if (hasQuestions) {
+        startProgressSession(
+          {
+            topic,
+            course: data.course || course,
+            difficulty: data.difficulty || difficulty,
+            format: data.format || questionFormat,
+            mode: data.mode || examMode,
+          },
+          questions.length,
+        );
+      } else {
+        activeSessionId = null;
+        activeSession = null;
+        if (progressPanel) {
+          progressPanel.hidden = true;
+        }
+      }
 
       let html = "";
       html += '<div class="quiz-meta">';
@@ -417,7 +766,7 @@ document.addEventListener("DOMContentLoaded", () => {
         html += `<p class="quiz-warning">${escapeHtml(warningLine)}</p>`;
       }
 
-      if (Array.isArray(questions) && questions.length > 0) {
+      if (hasQuestions) {
         const cards = questions
           .map((item, index) => {
             const question = formatMathLikeText(
@@ -460,7 +809,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "";
 
             return `
-            <article class="quiz-card" data-answer-index="${answerIndex}" style="--item-delay:${index * 70}ms">
+            <article class="quiz-card" data-answer-index="${answerIndex}" data-question-index="${index}" style="--item-delay:${index * 70}ms">
               <p class="quiz-qmeta">${questionType}${questionSection ? ` • ${questionSection}` : ""}</p>
               <h4>Q${index + 1}. ${question}</h4>
               ${options.length > 0 ? `<ul class="quiz-options">${optionsHtml}</ul><p class="quiz-choice-feedback">Select an option.</p>` : '<p class="quiz-numerical">Numerical Value Type</p>'}
@@ -487,6 +836,14 @@ document.addEventListener("DOMContentLoaded", () => {
       output.innerHTML = html;
       bindOptionButtons();
       refreshConnectivity();
+
+      if (hasQuestions) {
+        let timePerQuestion = 60; // Medium default
+        if (difficulty === 'Easy') timePerQuestion = 45;
+        if (difficulty === 'Hard') timePerQuestion = 90;
+        
+        startTimer(questions.length * timePerQuestion); 
+      }
     } catch (error) {
       output.innerHTML = `
         <div class="quiz-placeholder">

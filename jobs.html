@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jobs & Career Requirements – Exam Gyan</title>
+    <meta
+      name="description"
+      content="Explore different job roles and understand exactly what to study and which exams to take."
+    />
+    <meta name="theme-color" content="#07142a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+      .jobs-hero {
+        background: var(--hero-gradient);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .jobs-hero h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-family: var(--font-display);
+      }
+
+      .jobs-hero p {
+        font-size: 18px;
+        opacity: 0.95;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      .jobs-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      .jobs-section-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 40px;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .jobs-filter {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 10px 24px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .filter-btn.active, .filter-btn:hover {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.2);
+      }
+
+      .jobs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+      }
+
+      .job-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .job-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent);
+      }
+
+      .job-card-header {
+        background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1) 0%, rgba(var(--accent-rgb), 0.02) 100%);
+        padding: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .job-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--accent);
+        color: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 16px;
+      }
+
+      .job-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+      }
+
+      .job-industry {
+        font-size: 14px;
+        color: var(--accent);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .job-body {
+        padding: 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .req-section {
+        margin-bottom: 20px;
+      }
+
+      .req-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .req-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .req-list li {
+        position: relative;
+        padding-left: 24px;
+        margin-bottom: 10px;
+        font-size: 15px;
+        color: var(--text-primary);
+        line-height: 1.5;
+      }
+
+      .req-list li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-weight: bold;
+      }
+
+      .exam-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .exam-tag {
+        background: rgba(var(--accent-rgb), 0.1);
+        color: var(--accent);
+        padding: 4px 12px;
+        border-radius: 16px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .exam-tag:hover {
+        background: var(--accent);
+        color: white;
+      }
+
+      .job-footer {
+        padding: 20px 24px;
+        border-top: 1px solid var(--border);
+        margin-top: auto;
+      }
+
+      .study-plan-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        text-align: center;
+        background: linear-gradient(135deg, var(--accent), #0f3a7d);
+        color: white;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .study-plan-btn:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="home.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a class="active" href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
+          <a class="profile-link" href="user-profile.html" id="profile-link">Profile</a>
+          <a class="logout-link" href="#" id="logout-link">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="jobs-hero">
+      <h1>Study by Job Requirement</h1>
+      <p>
+        Discover what you truly need to master to land your dream role.
+        Understand exact skill requirements and necessary entrance exams.
+      </p>
+    </div>
+
+    <div class="jobs-container">
+      <h2 class="jobs-section-title">Explore Career Paths</h2>
+      
+      <div class="jobs-filter">
+        <button class="filter-btn active" onclick="filterJobs('all')">All Careers</button>
+        <button class="filter-btn" onclick="filterJobs('engineering')">Engineering & IT</button>
+        <button class="filter-btn" onclick="filterJobs('medical')">Medical & Healthcare</button>
+        <button class="filter-btn" onclick="filterJobs('government')">Government Services</button>
+        <button class="filter-btn" onclick="filterJobs('management')">Management</button>
+        <button class="filter-btn" onclick="filterJobs('law')">Law & Legal</button>
+        <button class="filter-btn" onclick="filterJobs('architecture')">Architecture & Design</button>
+        <button class="filter-btn" onclick="filterJobs('education')">Education</button>
+        <button class="filter-btn" onclick="filterJobs('defense')">Defense Forces</button>
+        <button class="filter-btn" onclick="filterJobs('commerce')">Commerce & Finance</button>
+      </div>
+
+      <div class="jobs-grid">
+        <!-- Software Engineer -->
+        <div class="job-card" data-category="engineering">
+          <div class="job-card-header">
+            <div class="job-icon">💻</div>
+            <div class="job-industry">Engineering & IT</div>
+            <h3 class="job-title">Software Engineer</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Data Structures & Algorithms</li>
+                <li>Object-Oriented Programming (Java, C++, Python)</li>
+                <li>Database Management Systems (SQL)</li>
+                <li>System Design Basics</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=jee-main" class="exam-tag">JEE Main</a>
+                <a href="exam.html?id=jee-advanced" class="exam-tag">JEE Advanced</a>
+                <a href="exam.html?id=gate" class="exam-tag">GATE</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://www.coursera.org/browse/computer-science" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Courses</a>
+          </div>
+        </div>
+
+        <!-- Medical Doctor -->
+        <div class="job-card" data-category="medical">
+          <div class="job-card-header">
+            <div class="job-icon">🩺</div>
+            <div class="job-industry">Medical & Healthcare</div>
+            <h3 class="job-title">Medical Doctor (MBBS)</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Human Anatomy and Physiology</li>
+                <li>Biology (Botany & Zoology)</li>
+                <li>Advanced Chemistry (Organic & Inorganic)</li>
+                <li>Physics (Mechanics, Optics, Thermodynamics)</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=neet-ug" class="exam-tag">NEET UG</a>
+                <a href="exam.html?id=aiims" class="exam-tag">AIIMS</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Courses</a>
+          </div>
+        </div>
+
+        <!-- Civil Servant (IAS/IPS) -->
+        <div class="job-card" data-category="government">
+          <div class="job-card-header">
+            <div class="job-icon">🏛️</div>
+            <div class="job-industry">Government Services</div>
+            <h3 class="job-title">Civil Servant (IAS/IPS)</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Indian Polity and Constitution</li>
+                <li>Indian and World Geography</li>
+                <li>History & Cultural Heritage</li>
+                <li>Current Affairs and Economy</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=upsc-cse" class="exam-tag">UPSC CSE (IAS)</a>
+                <a href="exam.html?id=ssc-cgl" class="exam-tag">SSC CGL</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://upsc.gov.in/examinations/revised-syllabus-scheme" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Syllabus</a>
+          </div>
+        </div>
+
+        <!-- Investment Banker -->
+        <div class="job-card" data-category="management">
+          <div class="job-card-header">
+            <div class="job-icon">📈</div>
+            <div class="job-industry">Management & Finance</div>
+            <h3 class="job-title">Investment Banker</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Quantitative Aptitude and Data Interpretation</li>
+                <li>Corporate Finance & Valuation</li>
+                <li>Logical Reasoning</li>
+                <li>Business Communication</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=cat" class="exam-tag">CAT</a>
+                <a href="exam.html?id=gmat" class="exam-tag">GMAT</a>
+                <a href="exam.html?id=xat" class="exam-tag">XAT</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://www.edx.org/learn/finance" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Courses</a>
+          </div>
+        </div>
+
+        <!-- Data Scientist -->
+        <div class="job-card" data-category="engineering">
+          <div class="job-card-header">
+            <div class="job-icon">🤖</div>
+            <div class="job-industry">Engineering & IT</div>
+            <h3 class="job-title">Data Scientist</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Probability & Statistics</li>
+                <li>Machine Learning & AI</li>
+                <li>Python, R, SQL</li>
+                <li>Linear Algebra & Calculus</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=gate" class="exam-tag">GATE (Data Science)</a>
+                <a href="exam.html?id=gre" class="exam-tag">GRE</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://www.coursera.org/browse/data-science" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Courses</a>
+          </div>
+        </div>
+
+        <!-- Lawyer -->
+        <div class="job-card" data-category="law">
+          <div class="job-card-header">
+            <div class="job-icon">⚖️</div>
+            <div class="job-industry">Law & Legal</div>
+            <h3 class="job-title">Lawyer / Advocate</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Logical and Analytical Reasoning</li>
+                <li>Constitutional Law and Polity</li>
+                <li>Legal Aptitude and Principles</li>
+                <li>Current Affairs & General Knowledge</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=clat" class="exam-tag">CLAT</a>
+                <a href="exam.html?id=ailet" class="exam-tag">AILET</a>
+                <a href="exam.html?id=lsat" class="exam-tag">LSAT</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://law.duke.edu/" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Courses</a>
+          </div>
+        </div>
+
+        <!-- Architect -->
+        <div class="job-card" data-category="architecture">
+          <div class="job-card-header">
+            <div class="job-icon">🏗️</div>
+            <div class="job-industry">Architecture & Design</div>
+            <h3 class="job-title">Architect (B.Arch)</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Architectural Drawing & Sketching</li>
+                <li>Mathematics and Solid Geometry</li>
+                <li>Visual Spatial Reasoning and Design</li>
+                <li>Physics (Mechanics, Materials)</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=nata" class="exam-tag">NATA</a>
+                <a href="exam.html?id=jee-paper2" class="exam-tag">JEE Paper 2</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://www.edx.org/learn/architecture" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Courses</a>
+          </div>
+        </div>
+
+        <!-- University Professor -->
+        <div class="job-card" data-category="education">
+          <div class="job-card-header">
+            <div class="job-icon">🎓</div>
+            <div class="job-industry">Education & Teaching</div>
+            <h3 class="job-title">University Professor</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Advanced Master's / Core Degree Subject</li>
+                <li>Research Methodology and Ethics</li>
+                <li>Teaching Aptitude and Communication</li>
+                <li>Higher Education Governance</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=ugc-net" class="exam-tag">UGC NET (India)</a>
+                <a href="exam.html?id=csir-net" class="exam-tag">CSIR NET</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://ugcnet.nta.nic.in/" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Syllabus</a>
+          </div>
+        </div>
+
+        <!-- Armed Forces / NDA -->
+        <div class="job-card" data-category="defense">
+          <div class="job-card-header">
+            <div class="job-icon">🎖️</div>
+            <div class="job-industry">Defense Forces</div>
+            <h3 class="job-title">Army / Navy Officer</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Mathematics (Trigonometry, Algebra)</li>
+                <li>General Ability and English</li>
+                <li>Physics, Chemistry, General Science</li>
+                <li>Mental Alertness and Personality Profiling</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=nda" class="exam-tag">NDA / NA</a>
+                <a href="exam.html?id=cds" class="exam-tag">CDS</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Syllabus</a>
+          </div>
+        </div>
+
+        <!-- Chartered Accountant -->
+        <div class="job-card" data-category="commerce">
+          <div class="job-card-header">
+            <div class="job-icon">📊</div>
+            <div class="job-industry">Commerce & Finance</div>
+            <h3 class="job-title">Chartered Accountant (CA)</h3>
+          </div>
+          <div class="job-body">
+            <div class="req-section">
+              <div class="req-title">What to Study</div>
+              <ul class="req-list">
+                <li>Principles and Practice of Accounting</li>
+                <li>Business Laws and Business Correspondence</li>
+                <li>Business Economic and Knowledge</li>
+                <li>Taxation and Auditing</li>
+              </ul>
+            </div>
+            <div class="req-section">
+              <div class="req-title">Relevant Entrance Exams</div>
+              <div class="exam-tags">
+                <a href="exam.html?id=ca-foundation" class="exam-tag">CA Foundation</a>
+                <a href="exam.html?id=ca-intermediate" class="exam-tag">CA Inter</a>
+              </div>
+            </div>
+          </div>
+          <div class="job-footer">
+            <a href="https://www.icai.org/" target="_blank" rel="noopener noreferrer" class="study-plan-btn">View Official Syllabus</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer" style="text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); background: var(--surface); margin-top: 40px;">
+      <p style="color: var(--text-muted); margin: 0 0 10px 0; font-size: 14px">
+        &copy; 2026 Exam Gyan. All rights reserved.
+      </p>
+      <div class="footer-links" style="display: flex; justify-content: center; gap: 15px; font-size: 12px">
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </div>
+    </footer>
+
+    <script>
+      function filterJobs(category) {
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        const cards = document.querySelectorAll('.job-card');
+        cards.forEach(card => {
+          if (category === 'all' || card.dataset.category === category) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      // Handle Authentication
+      const token = localStorage.getItem("authToken");
+      if (!token) {
+        document.getElementById("profile-link").style.display = "none";
+        document.getElementById("logout-link").style.display = "none";
+      } else {
+        document.getElementById("logout-link").addEventListener("click", () => {
+          localStorage.removeItem("authToken");
+          window.location.href = "login.html";
+        });
+      }
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>

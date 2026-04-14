@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Plans - Exam Gyan</title>
+    <meta name="description" content="Choose a subscription plan to unlock premium features." />
+    <meta name="theme-color" content="#07142a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/subscriptions.css" />
+    <style>
+      body {
+        margin: 0;
+        background-color: #07142a;
+        color: #f8fafc;
+        font-family: 'DM Sans', sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
+          <a href="login.html" id="login-link">Login</a>
+          <a class="profile-link" href="user-profile.html" id="profile-link" style="display: none">Profile</a>
+          <a class="logout-link" href="#" id="logout-link" style="display: none">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pricing-wrapper">
+      
+      <!-- Ambient Background Glows -->
+      <div class="bg-glow top-left"></div>
+      <div class="bg-glow bottom-right"></div>
+
+      <div class="pricing-container">
+        
+        <div class="pricing-header">
+          <h1>Level Up Your Learning</h1>
+          <p>Whether you're starting out or aiming for the top, we have a tailored plan to guarantee your success.</p>
+        </div>
+
+        <div class="social-proof">
+          <div class="stars">★★★★★</div>
+          <span><strong>Trusted by 10,000+ students</strong> to crack exams</span>
+        </div>
+
+        <!-- Monthly / Yearly Toggle -->
+        <div class="billing-toggle" id="billingToggle">
+          <span class="active" id="labelMonthly" onclick="setBilling('monthly')">Monthly</span>
+          <div class="switch" onclick="toggleBilling()">
+            <div class="slider"></div>
+          </div>
+          <span id="labelYearly" onclick="setBilling('yearly')">Yearly <span class="save-badge">Save 30%</span></span>
+        </div>
+
+        <section class="pricing-justification">
+          <h2>Why these prices work for students</h2>
+          <p>Every plan is designed around real exam preparation needs, with affordable access to updated content, test practice, and guidance.</p>
+          <ul>
+            <li><strong>Basic Starter</strong>: essential practice tools for new learners and budget-conscious students.</li>
+            <li><strong>Pro Learner</strong>: full exam access, analytics, and AI support for serious preparation.</li>
+            <li><strong>Elite Scholar</strong>: mentorship, unlimited AI guidance, and downloadable resources for high performers.</li>
+          </ul>
+          <p class="justification-note">These prices are set to give students long-term value while supporting regular content updates, exam-focused study plans, and personalized learning help.</p>
+        </section>
+
+        <div class="pricing-grid">
+          
+          <!-- Basic Plan -->
+          <div class="pricing-card">
+            <div class="plan-name">Basic Starter</div>
+            <div class="plan-price">
+              <span class="currency">₹</span>
+              <span class="amount" data-monthly="49" data-yearly="399">49</span>
+              <span class="duration">/mo</span>
+            </div>
+            
+            <ul class="plan-features">
+              <li>
+                <div class="icon-box">🎯</div>
+                <span>Access to <strong>limited exams</strong> material</span>
+              </li>
+              <li>
+                <div class="icon-box">📝</div>
+                <span>Curated <strong>test series</strong></span>
+              </li>
+              <li class="disabled">
+                <div class="icon-box">❌</div>
+                <span>No Advanced Analytics</span>
+              </li>
+              <li class="disabled">
+                <div class="icon-box">❌</div>
+                <span>No Gyaani AI Tutor</span>
+              </li>
+            </ul>
+            <a href="payment.html?plan=basic" class="btn-select-plan" onclick="savePlanAmount()">Get Basic Access</a>
+          </div>
+
+          <!-- Pro Plan (The 79/99 rupee one) -->
+          <div class="pricing-card popular">
+            <div class="popular-badge">🔥 Most students choose Pro</div>
+            <div class="plan-name">Pro Learner</div>
+            
+            <div class="price-strike" data-monthly="₹199" data-yearly="₹1999">₹199</div>
+            <div class="plan-price">
+              <span class="currency">₹</span>
+              <span class="amount" data-monthly="79" data-yearly="799">79</span>
+              <span class="duration">/mo</span>
+            </div>
+            <div class="urgency-text">⚡ Limited Offer — Ends Soon!</div>
+            
+            <ul class="plan-features">
+              <li>
+                <div class="icon-box">🚀</div>
+                <span><strong>Everything you need</strong> to crack exams</span>
+              </li>
+              <li>
+                <div class="icon-box">📚</div>
+                <span><strong>ALL exams</strong> & full syllabus access</span>
+              </li>
+              <li>
+                <div class="icon-box">📊</div>
+                <span>Mock tests & <strong>Performance analytics</strong></span>
+              </li>
+              <li>
+                <div class="icon-box">🤖</div>
+                <span><strong>AI tutor</strong> support (Fair Use)</span>
+              </li>
+            </ul>
+            <a href="payment.html?plan=pro" class="btn-select-plan" onclick="savePlanAmount()">Upgrade to Pro</a>
+          </div>
+
+          <!-- Elite Plan -->
+          <div class="pricing-card">
+            <div class="plan-name">Elite Scholar</div>
+            <div class="plan-price">
+              <span class="currency">₹</span>
+              <span class="amount" data-monthly="299" data-yearly="2499">299</span>
+              <span class="duration">/mo</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <div class="icon-box">👑</div>
+                <span><strong>Everything in Pro</strong> plan</span>
+              </li>
+              <li>
+                <div class="icon-box">🧠</div>
+                <span><strong>Unlimited</strong> Gyaani AI Tutor</span>
+              </li>
+              <li>
+                <div class="icon-box">👨‍🏫</div>
+                <span>1-on-1 <strong>Mentorship Sessions</strong></span>
+              </li>
+              <li>
+                <div class="icon-box">💾</div>
+                <span>Offline <strong>Downloadable</strong> PDFs</span>
+              </li>
+            </ul>
+            <a href="payment.html?plan=elite" class="btn-select-plan" onclick="savePlanAmount()">Get Elite Status</a>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <p style="margin: 0">Exam Gyan - Your guide to exams worldwide.</p>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      let isYearly = false;
+
+      function toggleBilling() {
+        isYearly = !isYearly;
+        updatePricingUI();
+      }
+
+      function setBilling(type) {
+        isYearly = (type === 'yearly');
+        updatePricingUI();
+      }
+
+      function updatePricingUI() {
+        const toggleObj = document.getElementById('billingToggle');
+        const labelMonthly = document.getElementById('labelMonthly');
+        const labelYearly = document.getElementById('labelYearly');
+        const durationLabels = document.querySelectorAll('.duration');
+
+        if (isYearly) {
+          toggleObj.classList.add('is-yearly');
+          labelMonthly.classList.remove('active');
+          labelYearly.classList.add('active');
+          durationLabels.forEach(el => el.textContent = '/yr');
+        } else {
+          toggleObj.classList.remove('is-yearly');
+          labelMonthly.classList.add('active');
+          labelYearly.classList.remove('active');
+          durationLabels.forEach(el => el.textContent = '/mo');
+        }
+
+        // Update exact prices
+        document.querySelectorAll('.amount').forEach(el => {
+          el.textContent = isYearly ? el.getAttribute('data-yearly') : el.getAttribute('data-monthly');
+        });
+
+        // Update strike-through prices (only if they exist)
+        document.querySelectorAll('.price-strike').forEach(el => {
+          el.textContent = isYearly ? el.getAttribute('data-yearly') : el.getAttribute('data-monthly');
+        });
+      }
+
+      function savePlanAmount() {
+        // When a user clicks any 'Get Access' button, save the plan name and amount for the payment page.
+        setTimeout(() => {
+          const hoveredCard = document.querySelector('.pricing-card:hover');
+          if (hoveredCard) {
+            const amountStr = hoveredCard.querySelector('.amount').textContent;
+            const planName = hoveredCard.querySelector('.plan-name').textContent.trim();
+            localStorage.setItem('selectedPlanAmount', amountStr);
+            localStorage.setItem('selectedPlanName', planName);
+          }
+        }, 10);
+      }
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>

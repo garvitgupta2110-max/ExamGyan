@@ -5,6 +5,13 @@
   if (typeof EXAMS_DATA === "undefined") return;
 
   const MAX_EXAMS_IN_REPLY = 5;
+  const CHAT_API_BASE = (
+    window.EXAMGYAN_API_BASE ||
+    (window.location.port === "5001"
+      ? window.location.origin
+      : "http://localhost:5001")
+  ).replace(/\/$/, "");
+  const CHAT_API_URL = `${CHAT_API_BASE}/chat`;
 
   // Hindi / Hinglish phrase → English query (for voice and text)
   const HINDI_TO_QUERY = [
@@ -438,17 +445,19 @@
       // Try server-side AI first (requires server configured with GOOGLE_API_KEY)
       (async function () {
         try {
-          const resp = await fetch("/api/chat", {
+          const resp = await fetch(CHAT_API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ message: text }),
           });
-          if (resp.ok) {
-            const data = await resp.json();
-            if (data && data.reply) {
-              appendBotReply({ text: data.reply });
-              return;
-            }
+          const data = await resp.json().catch(() => null);
+          if (data && data.reply) {
+            appendBotReply({ text: data.reply });
+            return;
+          }
+          if (data && data.error) {
+            appendBotReply({ text: data.error });
+            return;
           }
         } catch (err) {
           // network/server error — fall back to local logic
@@ -467,3 +476,4 @@
     createWidget();
   }
 })();
+

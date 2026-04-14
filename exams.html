@@ -1,13 +1,15 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>All Exams â€“ Exam Gyan</title>
+    <title>All Exams - Exam Gyan</title>
     <meta
       name="description"
       content="Browse all entrance exams by country and category. India, USA, UK and worldwide."
     />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#07142a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -246,8 +248,15 @@
         <a href="index.html" class="logo">Exam <span>Gyan</span></a>
         <nav class="nav-links">
           <a href="index.html">Home</a>
-          <a href="exams.html" class="active">All Exams</a>
-          <a href="login.html">Login</a>
+          <a class="active" href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
+          <a href="login.html" id="login-link">Login</a>
+          <a class="profile-link" href="user-profile.html" id="profile-link" style="display: none">Profile</a>
+          <a class="logout-link" href="#" id="logout-link" style="display: none">Logout</a>
         </nav>
       </div>
     </header>
@@ -269,8 +278,9 @@
             All exams worldwide
           </h1>
           <p style="color: var(--text-muted); margin-bottom: 28px">
-            Filter by country and category. Click any exam for details and the
-            official apply link.
+            Filter by country and category. Every card below now shows the key
+            data for each exam, including eligibility, dates, syllabus summary,
+            and official links.
           </p>
 
           <div class="filters">
@@ -286,8 +296,8 @@
             </select>
             <label for="sort-region">Sort</label>
             <select id="sort-region" aria-label="Sort by exam region">
-              <option value="default">Default order</option>
-              <option value="india-first">India first</option>
+              <option value="india-first" selected>India first (Default)</option>
+              <option value="default">Global alphabetical order</option>
               <option value="outside-first">Outside India first</option>
             </select>
             <input
@@ -300,7 +310,11 @@
             <span class="result-count" id="result-count"></span>
           </div>
 
-          <div class="exam-grid" id="exams-list">
+          <div
+            class="exam-grid exam-grid-detailed"
+            id="exams-list"
+            data-card-variant="full"
+          >
             <!-- Filled by JS -->
           </div>
           <div class="empty-state" id="empty-state" style="display: none">
@@ -323,35 +337,24 @@
         "
       >
         <p style="margin: 0">
-          Exam Gyan â€“ Your guide to exams worldwide. Always apply via official
+          Exam Gyan - Your guide to exams worldwide. Always apply via official
           links.
         </p>
-        <div style="display: flex; gap: 20px; font-size: 14px">
-          <a
-            href="terms.html"
-            style="
-              color: var(--accent);
-              text-decoration: none;
-              transition: color 0.2s;
-            "
-            >Terms & Conditions</a
-          >
-          <a
-            href="accept-terms.html"
-            style="
-              color: var(--accent);
-              text-decoration: none;
-              transition: color 0.2s;
-            "
-            >Accept Terms</a
-          >
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="accept-terms.html">Accept Terms</a>
         </div>
       </div>
     </footer>
 
     <script src="data/exams.js"></script>
+    <script src="js/config.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/chatbot.js"></script>
+    <script src="js/chatbot.js?v=20260312"></script>
     <script>
       (async function () {
         const countrySelect = document.getElementById("filter-country");
@@ -493,8 +496,12 @@
             if (
               query &&
               !exam.name.toLowerCase().includes(query) &&
-              !exam.shortDesc.toLowerCase().includes(query) &&
-              !exam.country.toLowerCase().includes(query)
+              !String(exam.shortDesc || "").toLowerCase().includes(query) &&
+              !String(exam.description || "").toLowerCase().includes(query) &&
+              !String(exam.eligibility || "").toLowerCase().includes(query) &&
+              !String(exam.syllabus || "").toLowerCase().includes(query) &&
+              !String(exam.category || "").toLowerCase().includes(query) &&
+              !String(exam.country || "").toLowerCase().includes(query)
             )
               return false;
             return true;
@@ -526,7 +533,7 @@
         if (AuthAPI.isAuthenticated()) {
           // Replace Login link with Profile and Logout
           if (loginLink) {
-            loginLink.innerHTML = "ðŸ‘¤ Profile";
+            loginLink.innerHTML = "👤 Profile";
             loginLink.href = "./user-profile.html";
             loginLink.classList.add("profile-link");
             loginLink.classList.remove("active");
@@ -556,3 +563,4 @@
     <script src="js/site-enhancements.js"></script>
   </body>
 </html>
+

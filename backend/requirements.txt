@@ -4,5 +4,6 @@ flask-bcrypt
 flask-cors
 python-dotenv
 google-generativeai
+PyJWT
 pytest
 dnspython

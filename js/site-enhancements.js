@@ -32,11 +32,31 @@
     window.addEventListener("resize", update);
   }
 
+  function setupSkipLink() {
+    const main = document.querySelector("main");
+    if (!main || document.querySelector(".skip-link")) return;
+
+    if (!main.id) {
+      main.id = "main-content";
+    }
+
+    const link = document.createElement("a");
+    link.className = "skip-link";
+    link.href = `#${main.id}`;
+    link.textContent = "Skip to main content";
+    document.body.insertBefore(link, document.body.firstChild);
+  }
+
   function setupNavEnhancements() {
     const nav = document.querySelector(".nav");
     const navInner = document.querySelector(".nav-inner");
     const navLinks = navInner ? navInner.querySelector(".nav-links") : null;
     if (!nav || !navInner || !navLinks) return;
+
+    if (!navLinks.id) {
+      navLinks.id = "primary-navigation";
+    }
+    navLinks.setAttribute("aria-label", "Primary navigation");
 
     const onScroll = () => {
       nav.classList.toggle("scrolled", window.scrollY > 8);
@@ -48,23 +68,35 @@
       const toggleBtn = document.createElement("button");
       toggleBtn.className = "nav-toggle";
       toggleBtn.type = "button";
-      toggleBtn.setAttribute("aria-label", "Toggle menu");
+      toggleBtn.setAttribute("aria-label", "Toggle navigation menu");
+      toggleBtn.setAttribute("aria-controls", navLinks.id);
+      toggleBtn.setAttribute("aria-expanded", "false");
       toggleBtn.innerHTML = "<span></span><span></span><span></span>";
       navInner.appendChild(toggleBtn);
 
+      const setOpenState = (isOpen) => {
+        navInner.classList.toggle("nav-open", isOpen);
+        toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      };
+
       toggleBtn.addEventListener("click", () => {
-        navInner.classList.toggle("nav-open");
+        const nextState = !navInner.classList.contains("nav-open");
+        setOpenState(nextState);
       });
 
       navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () =>
-          navInner.classList.remove("nav-open"),
-        );
+        link.addEventListener("click", () => setOpenState(false));
       });
 
       document.addEventListener("click", (event) => {
         if (!navInner.contains(event.target)) {
-          navInner.classList.remove("nav-open");
+          setOpenState(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setOpenState(false);
         }
       });
     }
@@ -77,18 +109,32 @@
       ".quiz-card",
       ".quiz-panel",
       ".quiz-output",
+      ".analysis-panel",
+      ".analysis-card",
+      ".analysis-chart-wrap",
       ".filters",
       ".detail-hero",
       ".detail-content",
       ".terms-section",
       ".terms-toc",
       ".home-hero",
+      ".jobs-hero",
+      ".study-hero",
       ".profile-hero",
       ".profile-card",
       ".login-box",
       ".signup-box",
       ".terms-acceptance-container",
       ".empty-state",
+      ".job-card",
+      ".study-card",
+      ".paper-card",
+      ".lecture-card",
+      ".step-card",
+      ".guide-card",
+      ".feature-card",
+      ".stat-item",
+      ".activity-item"
     ];
 
     const nodes = document.querySelectorAll(selectors.join(","));
@@ -176,7 +222,8 @@
   function setupCardSpotlight() {
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    const selector = ".exam-card, .quiz-card, .quiz-panel";
+    const selector =
+      ".exam-card, .quiz-card, .quiz-panel, .analysis-panel, .analysis-card, .job-card, .study-card, .paper-card, .lecture-card, .step-card, .guide-card, .feature-card";
     const bind = (node) => {
       if (!node || node.dataset.spotlightBound === "1") return;
       node.dataset.spotlightBound = "1";
@@ -249,6 +296,7 @@
   function run() {
     updateBranding();
     setupScrollProgress();
+    setupSkipLink();
     setupNavEnhancements();
     setupRevealAnimations();
     setupHeroMetrics();

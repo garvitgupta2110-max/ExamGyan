@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Payment - Exam Gyan</title>
+    <meta name="description" content="Secure payment gateway for Exam Gyan Premium." />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#07142a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/payment.css" />
+    <style>
+      /* Fallback/overrides for modern look if some vars are missing */
+      body {
+        margin: 0;
+        background-color: #07142a;
+        color: #f8fafc;
+        font-family: 'DM Sans', sans-serif;
+        background-image: 
+          radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.05), transparent 25%),
+          radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.05), transparent 25%);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
+          <a href="login.html" id="login-link">Login</a>
+          <a class="profile-link" href="user-profile.html" id="profile-link" style="display: none">Profile</a>
+          <a class="logout-link" href="#" id="logout-link" style="display: none">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="payment-container container">
+        <div class="payment-card">
+          <div class="payment-header">
+            <h2>Premium Access</h2>
+            <p>Upgrade your learning experience with student-friendly payment plans and clear package value.</p>
+          </div>
+
+          <div class="payment-amount">
+            <span class="currency">₹</span>
+            <span class="amount" id="displayAmount">499</span>
+          </div>
+
+          <div class="payment-note">
+            Choose the best payment option for you: <strong>Card</strong>, <strong>UPI</strong>, <strong>Netbanking</strong>, or <strong>Wallet</strong>.
+          </div>
+
+          <div id="paymentStatus" class="payment-status"></div>
+
+          <form class="payment-form" onsubmit="event.preventDefault(); handlePaymentSubmit();">
+            <div class="payment-methods">
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="card" checked onchange="setPaymentMethod('card')" />
+                <span>Card</span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="upi" onchange="setPaymentMethod('upi')" />
+                <span>UPI</span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="netbanking" onchange="setPaymentMethod('netbanking')" />
+                <span>Netbanking</span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="wallet" onchange="setPaymentMethod('wallet')" />
+                <span>Wallet</span>
+              </label>
+            </div>
+
+            <div class="form-group payment-field-group" id="paymentFieldsCard">
+              <p class="payment-method-explanation">
+                Stripe Checkout will securely collect your card details on the next page.
+              </p>
+            </div>
+            <div class="form-group payment-field-group hidden" id="paymentFieldsUPI">
+              <p class="payment-method-explanation">
+                UPI payment options will be available in Stripe Checkout where supported.
+              </p>
+            </div>
+            <div class="form-group payment-field-group hidden" id="paymentFieldsNetbanking">
+              <p class="payment-method-explanation">
+                Netbanking payment options are handled securely via Stripe Checkout.
+              </p>
+            </div>
+            <div class="form-group payment-field-group hidden" id="paymentFieldsWallet">
+              <p class="payment-method-explanation">
+                Wallet payments are processed by Stripe Checkout in a secure environment.
+              </p>
+            </div>
+
+            <button type="submit" class="btn-pay" id="payButton">Complete Payment</button>
+
+            <div class="secure-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+              <span>Payments are secure and encrypted.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <p style="margin: 0">Exam Gyan - Your guide to exams worldwide. Always apply via official links.</p>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="accept-terms.html">Accept Terms</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      // Load price dynamically
+      document.addEventListener('DOMContentLoaded', () => {
+        const storedAmount = localStorage.getItem('selectedPlanAmount');
+        const storedPlanName = localStorage.getItem('selectedPlanName');
+        if (storedAmount) {
+          document.getElementById('displayAmount').textContent = storedAmount;
+        }
+        if (storedPlanName) {
+          const planHeading = document.createElement('div');
+          planHeading.className = 'selected-plan-label';
+          planHeading.textContent = `Selected plan: ${storedPlanName}`;
+          document.querySelector('.payment-header').appendChild(planHeading);
+        }
+        renderPaymentStatusFromQuery();
+        setPaymentMethod('card');
+      });
+
+      function setPaymentMethod(method) {
+        const allFields = document.querySelectorAll('.payment-field-group');
+        allFields.forEach(field => field.classList.add('hidden'));
+
+        const cardFields = ['paymentFieldsCard', 'paymentFieldsCardNumber', 'paymentFieldsCardExtras'];
+        const methodMap = {
+          card: cardFields,
+          upi: ['paymentFieldsUPI'],
+          netbanking: ['paymentFieldsNetbanking'],
+          wallet: ['paymentFieldsWallet']
+        };
+
+        const fieldsToShow = methodMap[method] || cardFields;
+        fieldsToShow.forEach(id => document.getElementById(id).classList.remove('hidden'));
+      }
+
+      function formatCard(input) {
+        let value = input.value.replace(/\D/g, '');
+        let formatted = '';
+        for (let i = 0; i < value.length; i++) {
+            if (i > 0 && i % 4 === 0) formatted += ' ';
+            formatted += value[i];
+        }
+        input.value = formatted;
+      }
+
+      function formatExpiry(input) {
+        let value = input.value.replace(/\D/g, '');
+        if (value.length > 2) {
+          input.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+        } else {
+          input.value = value;
+        }
+      }
+
+      function setPaymentMessage(message, isError = false) {
+        const statusEl = document.getElementById('paymentStatus');
+        statusEl.textContent = message;
+        statusEl.className = `payment-status ${isError ? 'error' : 'info'}`;
+      }
+
+      function getQueryParams() {
+        return Object.fromEntries(new URLSearchParams(window.location.search));
+      }
+
+      function renderPaymentStatusFromQuery() {
+        const params = getQueryParams();
+        if (params.status === 'success') {
+          setPaymentMessage('Payment completed successfully. Thank you!', false);
+        } else if (params.status === 'cancel') {
+          setPaymentMessage('Payment was canceled. You can try again whenever you are ready.', true);
+        } else {
+          setPaymentMessage('Ready to pay with Stripe Checkout. Click Complete Payment to continue.', false);
+        }
+      }
+
+      async function handlePaymentSubmit() {
+        const btn = document.getElementById('payButton');
+        btn.innerHTML = '<span style="display:inline-block; animation: pulse 1s infinite;">Processing...</span>';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+        setPaymentMessage('Creating secure checkout session...', false);
+
+        const amount = document.getElementById('displayAmount').textContent.trim();
+        const planName = localStorage.getItem('selectedPlanName') || 'Premium';
+        const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'card';
+
+        try {
+          const response = await fetch(`${window.EXAMGYAN_API_BASE}/api/payments/create`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ amount, planName, paymentMethod }),
+          });
+
+          const result = await response.json();
+          if (!response.ok || !result.checkoutUrl) {
+            throw new Error(result.error || 'Checkout session creation failed.');
+          }
+
+          window.location.href = result.checkoutUrl;
+        } catch (error) {
+          console.error('Payment creation error:', error);
+          setPaymentMessage(
+            'Unable to start payment. Please contact support or try again later.',
+            true,
+          );
+          btn.innerHTML = 'Complete Payment';
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }
+      }
+
+      const style = document.createElement('style');
+      style.innerHTML = `
+        @keyframes pulse {
+          0% { opacity: 1; }
+          50% { opacity: 0.5; }
+          100% { opacity: 1; }
+        }
+      `;
+      document.head.appendChild(style);
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>

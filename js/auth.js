@@ -3,7 +3,9 @@
  * Handles all communication with the backend auth endpoints
  */
 
-const API_BASE_URL = "http://localhost:5001/api";
+const API_BASE_URL = (window.EXAMGYAN_API_BASE || "http://localhost:5001")
+  .replace(/\/$/, "")
+  .concat("/api");
 
 class AuthAPI {
   /**

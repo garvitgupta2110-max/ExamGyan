@@ -116,9 +116,10 @@ if (-not (Is-PortListening -Port 5500)) {
   $pythonExe = Get-PythonExe
   if ($pythonExe) {
     $frontendArgs = if ($pythonExe -eq "py") { "-3 -m http.server 5500" } else { "-m http.server 5500" }
+    $frontendDir = $projectRoot
     Start-Process -FilePath $pythonExe `
       -ArgumentList $frontendArgs `
-      -WorkingDirectory $projectRoot `
+      -WorkingDirectory $frontendDir `
       -RedirectStandardOutput (Join-Path $projectRoot "frontend.out.log") `
       -RedirectStandardError (Join-Path $projectRoot "frontend.err.log") `
       | Out-Null

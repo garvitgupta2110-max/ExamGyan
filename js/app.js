@@ -17,6 +17,11 @@ function getExamsApiCandidates() {
       window.location &&
       window.location.origin
     ) {
+      if (window.EXAMGYAN_API_BASE) {
+        baseCandidates.unshift(
+          `${window.EXAMGYAN_API_BASE.replace(/\/$/, "")}/api/exams`,
+        );
+      }
       baseCandidates.unshift(
         `${window.location.origin.replace(/\/$/, "")}/api/exams`,
       );
@@ -113,9 +118,10 @@ async function fetchExamDataset(forceRefresh) {
   return examsDatasetPromise;
 }
 
-async function fetchExamById(id) {
+async function fetchExamById(id, options = {}) {
   const examId = String(id || "").trim();
   if (!examId) return null;
+  const forceRefresh = options.forceRefresh !== false;
 
   const candidates = activeExamsApiEndpoint
     ? [activeExamsApiEndpoint]
@@ -125,7 +131,9 @@ async function fetchExamById(id) {
     try {
       const separator = endpoint.includes("?") ? "&" : "?";
       const response = await fetch(
-        `${endpoint}${separator}id=${encodeURIComponent(examId)}`,
+        `${endpoint}${separator}id=${encodeURIComponent(examId)}&sync=${
+          forceRefresh ? "1" : "0"
+        }`,
         { cache: "no-store" },
       );
       if (!response.ok) continue;
@@ -145,13 +153,28 @@ async function fetchExamById(id) {
   );
 }
 
-function renderExamCard(exam) {
+function getExamSyllabusReferenceUrl(exam) {
+  return String(
+    (exam &&
+      exam.syllabusSync &&
+      (exam.syllabusSync.resolvedUrl || exam.syllabusSync.sourceUrl)) ||
+      (exam && exam.syllabusUrl) ||
+      (exam && exam.applyUrl) ||
+      "",
+  ).trim();
+}
+
+function renderCompactExamCard(exam) {
   const url = getExamDetailUrl(exam);
   const hasStructuredSyllabus =
     Array.isArray(exam.syllabusSections) && exam.syllabusSections.length > 0;
+  const syncStatus =
+    exam && exam.syllabusSync ? String(exam.syllabusSync.status || "") : "";
   const syllabusMeta = hasStructuredSyllabus
     ? "<span>Syllabus ready</span>"
-    : "";
+    : syncStatus === "synced"
+      ? "<span>Official sync active</span>"
+      : "";
   return (
     '<article class="exam-card">' +
     '<div class="exam-card-header">' +
@@ -183,9 +206,119 @@ function renderExamCard(exam) {
   );
 }
 
-function renderExamCards(container, exams) {
+function renderExamDataItem(label, value) {
+  return (
+    '<div class="exam-data-item">' +
+    '<span class="exam-data-label">' +
+    escapeHtml(label) +
+    "</span>" +
+    "<p>" +
+    escapeHtml(value) +
+    "</p>" +
+    "</div>"
+  );
+}
+
+function renderFullExamCard(exam) {
+  const url = getExamDetailUrl(exam);
+  const referenceUrl = getExamSyllabusReferenceUrl(exam);
+  const syncLabel =
+    exam && exam.syllabusSync && exam.syllabusSync.status
+      ? getSyllabusSyncLabel(exam.syllabusSync)
+      : "";
+  const shortDesc = String(exam.shortDesc || "").trim();
+  const description = String(exam.description || exam.shortDesc || "").trim();
+  const syllabusText = String(exam.syllabus || "").trim();
+  const applyUrl = String(exam.applyUrl || "").trim();
+
+  return (
+    '<article class="exam-card exam-card-full">' +
+    '<div class="exam-card-header">' +
+    '<h3><a href="' +
+    url +
+    '" style="color: inherit; text-decoration: none;">' +
+    escapeHtml(exam.name) +
+    "</a></h3>" +
+    '<span class="exam-country">' +
+    escapeHtml(exam.country) +
+    "</span>" +
+    "</div>" +
+    (shortDesc
+      ? '<p class="exam-card-lead">' + escapeHtml(shortDesc) + "</p>"
+      : "") +
+    (description && description !== shortDesc
+      ? '<p class="exam-card-description">' + escapeHtml(description) + "</p>"
+      : "") +
+    '<div class="exam-meta">' +
+    "<span>" +
+    escapeHtml(exam.category || "General") +
+    "</span>" +
+    "<span>" +
+    escapeHtml(exam.examDate || "Official schedule") +
+    "</span>" +
+    "<span>" +
+    escapeHtml(syncLabel || "Official data available") +
+    "</span>" +
+    "</div>" +
+    '<div class="exam-data-grid">' +
+    renderExamDataItem(
+      "Eligibility",
+      exam.eligibility || "Check the official site for eligibility.",
+    ) +
+    renderExamDataItem(
+      "Application deadline",
+      exam.deadline || "Official schedule",
+    ) +
+    renderExamDataItem("Exam date", exam.examDate || "Official schedule") +
+    renderExamDataItem(
+      "Official apply link",
+      applyUrl || "Official site not added yet",
+    ) +
+    "</div>" +
+    '<div class="exam-card-syllabus">' +
+    "<h4>Syllabus</h4>" +
+    "<p>" +
+    escapeHtml(
+      syllabusText ||
+        "Syllabus summary is not added yet. Use the official source for the latest syllabus.",
+    ) +
+    "</p>" +
+    "</div>" +
+    '<div class="exam-card-actions">' +
+    '<a href="' +
+    url +
+    '" class="btn btn-outline">Open full details</a>' +
+    (applyUrl
+      ? '<a href="' +
+        escapeHtml(applyUrl) +
+        '" target="_blank" rel="noopener" class="btn">Official site</a>'
+      : "") +
+    (referenceUrl && referenceUrl !== applyUrl
+      ? '<a href="' +
+        escapeHtml(referenceUrl) +
+        '" target="_blank" rel="noopener" class="btn btn-outline">Syllabus source</a>'
+      : "") +
+    "</div>" +
+    "</article>"
+  );
+}
+
+function renderExamCard(exam, options = {}) {
+  const variant = options.variant || "summary";
+  return variant === "full"
+    ? renderFullExamCard(exam)
+    : renderCompactExamCard(exam);
+}
+
+function renderExamCards(container, exams, options = {}) {
   if (!container) return;
-  container.innerHTML = exams.length ? exams.map(renderExamCard).join("") : "";
+  const variant =
+    options.variant ||
+    (container.dataset && container.dataset.cardVariant) ||
+    "summary";
+  container.innerHTML = exams.length
+    ? exams.map((exam) => renderExamCard(exam, { variant })).join("")
+    : "";
 }
 
 function renderSyllabusSections(sections) {
@@ -218,15 +351,92 @@ function renderSyllabusSections(sections) {
   );
 }
 
+function formatSyncDate(value) {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return "";
+
+  return date.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+function getSyllabusSyncLabel(sync) {
+  const status = String((sync && sync.status) || "").toLowerCase();
+  if (status === "synced") return "Official source synced";
+  if (status === "cached-error") return "Using last known official data";
+  if (status === "error") return "Official sync failed";
+  if (status === "missing-source") return "Official syllabus link missing";
+  return "Official sync pending";
+}
+
+function renderSyllabusSyncPanel(exam) {
+  const sync = exam && exam.syllabusSync ? exam.syllabusSync : null;
+  if (!sync) return "";
+
+  const status = String(sync.status || "pending").toLowerCase();
+  const resolvedUrl = String(sync.resolvedUrl || sync.sourceUrl || "").trim();
+  const sourceLabel = String(sync.sourceLabel || "Official syllabus source").trim();
+  const checkedAt = formatSyncDate(sync.checkedAt);
+  const lastModified = formatSyncDate(sync.lastModified);
+  const officialTitle = String(sync.title || "").trim();
+  const contentType = String(sync.contentType || "").trim();
+  const errorText = String(sync.error || "").trim();
+
+  const metaItems = [];
+  if (checkedAt) {
+    metaItems.push(
+      `<li><strong>Last checked:</strong> ${escapeHtml(checkedAt)}</li>`,
+    );
+  }
+  if (lastModified) {
+    metaItems.push(
+      `<li><strong>Official page updated:</strong> ${escapeHtml(lastModified)}</li>`,
+    );
+  }
+  if (contentType) {
+    metaItems.push(
+      `<li><strong>Type:</strong> ${escapeHtml(contentType)}</li>`,
+    );
+  }
+
+  return (
+    '<div class="syllabus-sync-card">' +
+    '<div class="syllabus-sync-header">' +
+    `<span class="syllabus-sync-status status-${escapeHtml(status)}">${escapeHtml(
+      getSyllabusSyncLabel(sync),
+    )}</span>` +
+    (resolvedUrl
+      ? `<a class="syllabus-sync-source" href="${escapeHtml(
+          resolvedUrl,
+        )}" target="_blank" rel="noopener">${escapeHtml(sourceLabel)}</a>`
+      : `<span class="syllabus-sync-source">${escapeHtml(sourceLabel)}</span>`) +
+    "</div>" +
+    (officialTitle
+      ? `<p class="syllabus-sync-title">${escapeHtml(officialTitle)}</p>`
+      : "") +
+    (metaItems.length
+      ? `<ul class="syllabus-sync-meta">${metaItems.join("")}</ul>`
+      : "") +
+    (errorText
+      ? `<p class="syllabus-sync-error">${escapeHtml(errorText)}</p>`
+      : "") +
+    "</div>"
+  );
+}
+
 function renderSyllabusBlock(exam) {
   const summaryText = String(exam.syllabus || "").trim();
   const sectionsHtml = renderSyllabusSections(exam.syllabusSections);
   const noteText = String(exam.syllabusNote || "").trim();
-  const referenceUrl = String(exam.syllabusUrl || exam.applyUrl || "").trim();
+  const referenceUrl = getExamSyllabusReferenceUrl(exam);
   const officialLink = referenceUrl
     ? '<p class="syllabus-link"><a href="' +
       escapeHtml(referenceUrl) +
-      '" target="_blank" rel="noopener">View official detailed syllabus</a></p>'
+      '" target="_blank" rel="noopener">Open official syllabus source</a></p>'
     : "";
   const sourceBadge = exam.syllabusSource
     ? '<span class="syllabus-source-badge">' +
@@ -249,6 +459,7 @@ function renderSyllabusBlock(exam) {
   return (
     '<div class="syllabus-wrap">' +
     sourceBadge +
+    renderSyllabusSyncPanel(exam) +
     (summaryText
       ? '<p class="syllabus-summary">' + escapeHtml(summaryText) + "</p>"
       : "") +
@@ -294,6 +505,7 @@ function renderExamDetail(exam) {
     '<a href="' +
     escapeHtml(exam.applyUrl) +
     '" target="_blank" rel="noopener" class="btn btn-apply">Apply on official site →</a>' +
+    '<button type="button" class="btn btn-outline btn-sync-syllabus">Refresh official syllabus</button>' +
     '<a href="exams.html" class="btn btn-outline">Back to all exams</a>' +
     "</div>" +
     "</div>"

@@ -3,11 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Exam Gyan â€“ Discover & Apply for Exams Worldwide</title>
+    <title>Exam Gyan - Discover & Apply for Exams Worldwide</title>
     <meta
       name="description"
       content="Find and apply for entrance exams in India and across the world. JEE, NEET, CAT, SAT, GRE and more."
     />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#07142a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -50,20 +52,16 @@
       <div class="nav-inner">
         <a href="index.html" class="logo">Exam <span>Gyan</span></a>
         <nav class="nav-links">
-          <a href="index.html" class="active">Home</a>
+          <a class="active" href="index.html">Home</a>
           <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
           <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
           <a href="login.html" id="login-link">Login</a>
-          <a
-            href="user-profile.html"
-            id="profile-link"
-            class="profile-link"
-            style="display: none"
-            >Profile</a
-          >
-          <a href="#" id="logout-link" class="logout-link" style="display: none"
-            >Logout</a
-          >
+          <a class="profile-link" href="user-profile.html" id="profile-link" style="display: none">Profile</a>
+          <a class="logout-link" href="#" id="logout-link" style="display: none">Logout</a>
         </nav>
       </div>
     </header>
@@ -73,7 +71,7 @@
         <div class="container">
           <h1>Discover exams worldwide.<br />Apply in one place.</h1>
           <p>
-            Find entrance exams in India and across the globeâ€”engineering,
+            Find entrance exams in India and across the globe - engineering,
             medical, MBA, law, government, and more. Get deadlines and official
             apply links.
           </p>
@@ -105,9 +103,15 @@
             />
           </form>
           <p class="hero-cta">
-            Browse by country & category â†’
+            Browse by country & category ->
             <a href="exams.html">View all exams</a>
           </p>
+          <div class="hero-quick-links" aria-label="Quick actions">
+            <a href="exams.html">Browse Exams</a>
+            <a href="quiz.html">Take a Quiz</a>
+            <a href="analyze.html">Analyze Progress</a>
+            <a href="faq.html">Read FAQ</a>
+          </div>
         </div>
       </section>
 
@@ -155,33 +159,22 @@
         "
       >
         <p style="margin: 0">
-          Exam Gyan â€“ Your guide to exams worldwide. Always apply via official
+          Exam Gyan - Your guide to exams worldwide. Always apply via official
           links.
         </p>
-        <div style="display: flex; gap: 20px; font-size: 14px">
-          <a
-            href="terms.html"
-            style="
-              color: var(--accent);
-              text-decoration: none;
-              transition: color 0.2s;
-            "
-            >Terms & Conditions</a
-          >
-          <a
-            href="accept-terms.html"
-            style="
-              color: var(--accent);
-              text-decoration: none;
-              transition: color 0.2s;
-            "
-            >Accept Terms</a
-          >
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="accept-terms.html">Accept Terms</a>
         </div>
       </div>
     </footer>
 
     <script src="data/exams.js"></script>
+    <script src="js/config.js"></script>
     <script src="js/app.js"></script>
     <script src="js/auth.js"></script>
     <script>
@@ -206,7 +199,7 @@
           });
       });
     </script>
-    <script src="js/chatbot.js"></script>
+    <script src="js/chatbot.js?v=20260312"></script>
     <script>
       (async function () {
         const dataset = await fetchExamDataset();

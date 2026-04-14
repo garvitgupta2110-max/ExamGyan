@@ -8,5 +8,16 @@
     "createdAt": "2026-02-10T07:56:43.184Z",
     "lastLogin": "2026-02-10T07:56:43.184Z",
     "remember": false
+  },
+  {
+    "id": "1770710203185",
+    "name": "Garvit Gupta",
+    "email": "garvitgupta097@gmail.com",
+    "password": "$2a$10$2X4667LAUd2FZXZ2REWGCesQ.n3rkHwtNzX5kyqOrQSyrvfecy/Q6",
+    "loginMethods": ["email"],
+    "role": "admin",
+    "createdAt": "2026-04-14T00:00:00.000Z",
+    "lastLogin": "2026-04-14T00:00:00.000Z",
+    "remember": false
   }
 ]

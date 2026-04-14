@@ -8,6 +8,7 @@
       name="description"
       content="Welcome to Exam Gyan - Your gateway to entrance exams worldwide"
     />
+    <meta name="theme-color" content="#07142a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -126,7 +127,11 @@
       }
 
       .feature-icon {
-        font-size: 48px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--secondary);
         margin-bottom: 16px;
       }
 
@@ -273,18 +278,21 @@
       <div class="nav-inner">
         <a href="index.html" class="logo">Exam <span>Gyan</span></a>
         <nav class="nav-links">
-          <a href="home.html" class="active">Home</a>
+          <a class="active" href="home.html">Home</a>
           <a href="exams.html">All Exams</a>
-          <a href="user-profile.html" id="profile-link" class="profile-link"
-            >Profile</a
-          >
-          <a href="#" id="logout-link" class="logout-link">Logout</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
+          <a class="profile-link" href="user-profile.html" id="profile-link">Profile</a>
+          <a class="logout-link" href="#" id="logout-link">Logout</a>
         </nav>
       </div>
     </header>
 
     <div class="home-hero">
-      <h1>Welcome to Exam Gyan! 🎓</h1>
+      <h1>Welcome to Exam Gyan</h1>
       <p id="greeting">
         Discover and apply for entrance exams worldwide. Your journey to success
         starts here.
@@ -303,7 +311,7 @@
         <h2 class="section-title">Why Choose Exam Gyan?</h2>
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon">🎯</div>
+            <div class="feature-icon">Guide</div>
             <h3>Comprehensive Database</h3>
             <p>
               Access information about entrance exams from around the world
@@ -311,7 +319,7 @@
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">📚</div>
+            <div class="feature-icon">Help</div>
             <h3>Expert Guidance</h3>
             <p>
               Get insights from our AI chatbot Gyaani who can answer your
@@ -319,7 +327,7 @@
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">🌍</div>
+            <div class="feature-icon">Global</div>
             <h3>Global Opportunities</h3>
             <p>
               Explore exams from India and across the world. Find the perfect
@@ -327,7 +335,7 @@
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">📊</div>
+            <div class="feature-icon">Track</div>
             <h3>Track Your Progress</h3>
             <p>
               Monitor your exam applications and keep track of important dates
@@ -335,7 +343,7 @@
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">🔒</div>
+            <div class="feature-icon">Secure</div>
             <h3>Secure & Private</h3>
             <p>
               Your data is encrypted and protected with industry-standard
@@ -343,7 +351,7 @@
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">⚡</div>
+            <div class="feature-icon">Fast</div>
             <h3>Quick Access</h3>
             <p>
               Save your favorite exams and get instant access to application
@@ -355,20 +363,22 @@
 
       <!-- Stats Section -->
       <div class="stats-section">
-        <h2 style="margin: 0 0 16px 0">Trusted by Thousands of Students</h2>
-        <p style="margin: 0">Join our growing community of exam aspirants</p>
+        <h2 style="margin: 0 0 16px 0">Designed for focused exam research</h2>
+        <p style="margin: 0">
+          Keep official links, guidance, and your own progress in one place.
+        </p>
         <div class="stats-grid">
           <div class="stat-item">
-            <h4>500+</h4>
-            <p>Exams Listed</p>
+            <h4>Official</h4>
+            <p>Application links only</p>
           </div>
           <div class="stat-item">
-            <h4>10K+</h4>
-            <p>Active Users</p>
+            <h4>Personal</h4>
+            <p>Saved activity and profile history</p>
           </div>
           <div class="stat-item">
-            <h4>50+</h4>
-            <p>Countries</p>
+            <h4>Global</h4>
+            <p>India and international exams</p>
           </div>
           <div class="stat-item">
             <h4>24/7</h4>
@@ -383,25 +393,19 @@
         <div class="recent-activity">
           <div class="activity-item">
             <div class="activity-time">Today at 10:30 AM</div>
-            <div class="activity-text">
-              ✅ Successfully logged in to Exam Gyan
-            </div>
+            <div class="activity-text">Logged in to Exam Gyan</div>
           </div>
           <div class="activity-item">
             <div class="activity-time">Yesterday</div>
-            <div class="activity-text">
-              📌 Saved JEE Main to your bookmarks
-            </div>
+            <div class="activity-text">Saved JEE Main to your bookmarks</div>
           </div>
           <div class="activity-item">
             <div class="activity-time">3 days ago</div>
-            <div class="activity-text">
-              💬 Chatted with Gyaani about NEET preparation
-            </div>
+            <div class="activity-text">Asked Gyaani about NEET preparation</div>
           </div>
           <div class="activity-item">
             <div class="activity-time">1 week ago</div>
-            <div class="activity-text">🎓 Profile created successfully</div>
+            <div class="activity-text">Completed your profile setup</div>
           </div>
         </div>
       </div>
@@ -430,27 +434,14 @@
         &copy; 2026 Exam Gyan. All rights reserved.
       </p>
       <p style="margin: 0; font-size: 12px">
-        <a
-          href="terms.html"
-          style="
-            color: var(--accent);
-            text-decoration: none;
-            margin-right: 20px;
-          "
-          >Terms & Conditions</a
-        >
-        <a
-          href="accept-terms.html"
-          style="
-            color: var(--accent);
-            text-decoration: none;
-            margin-right: 20px;
-          "
-          >Accept Terms</a
-        >
-        <a href="index.html" style="color: var(--accent); text-decoration: none"
-          >Privacy Policy</a
-        >
+        <span class="footer-links" style="justify-content: center">
+          <a href="about.html">About</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="accept-terms.html">Accept Terms</a>
+        </span>
       </p>
     </footer>
 

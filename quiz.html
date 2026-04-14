@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -13,18 +13,14 @@
         <nav class="nav-links">
           <a href="index.html">Home</a>
           <a href="exams.html">All Exams</a>
-          <a href="quiz.html" class="active">Quiz</a>
+          <a href="study.html">Study</a>
+          <a class="active" href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
           <a href="login.html" id="login-link">Login</a>
-          <a
-            href="user-profile.html"
-            id="profile-link"
-            class="profile-link"
-            style="display: none"
-            >Profile</a
-          >
-          <a href="#" id="logout-link" class="logout-link" style="display: none"
-            >Logout</a
-          >
+          <a class="profile-link" href="user-profile.html" id="profile-link" style="display: none">Profile</a>
+          <a class="logout-link" href="#" id="logout-link" style="display: none">Logout</a>
         </nav>
       </div>
     </header>
@@ -43,19 +39,19 @@
                 ExamGyan.
               </p>
               <div class="quiz-tags">
-                <span class="quiz-tag">JEE</span>
-                <span class="quiz-tag">NEET</span>
-                <span class="quiz-tag">GK</span>
-                <span class="quiz-tag">CAT</span>
-                <span class="quiz-tag">UPSC</span>
-                <span class="quiz-tag">SAT</span>
-                <span class="quiz-tag">GRE</span>
-                <span class="quiz-tag">SSC</span>
-                <span class="quiz-tag">Bank PO</span>
+                <span class="quiz-tag">🚀 JEE</span>
+                <span class="quiz-tag">🩺 NEET</span>
+                <span class="quiz-tag">🌍 GK</span>
+                <span class="quiz-tag">📊 CAT</span>
+                <span class="quiz-tag">🏛 UPSC</span>
+                <span class="quiz-tag">🇺🇸 SAT</span>
+                <span class="quiz-tag">🎓 GRE</span>
+                <span class="quiz-tag">🏛 SSC</span>
+                <span class="quiz-tag">🏦 Bank PO</span>
               </div>
               <div class="quiz-live" id="quiz-live">
                 <span class="quiz-live-dot" aria-hidden="true"></span>
-                <span id="quiz-live-text">Checking server connectivity...</span>
+                <span id="quiz-live-text">🤖 Checking server connectivity...</span>
               </div>
               <div class="quiz-live-notes">
                 <span>Auto retry enabled</span>
@@ -66,7 +62,7 @@
             <div class="quiz-panel">
               <form id="quiz-form" class="quiz-form">
                 <div class="quiz-field">
-                  <label for="quiz-topic">Quiz Topic</label>
+                  <label for="quiz-topic">🔍 Quiz Topic</label>
                   <input
                     type="text"
                     id="quiz-topic"
@@ -76,7 +72,7 @@
                 </div>
 
                 <div class="quiz-field">
-                  <label for="quiz-course">Course</label>
+                  <label for="quiz-course">🎓 Course</label>
                   <select id="quiz-course">
                     <optgroup label="Engineering Entrance">
                       <option value="General">General</option>
@@ -143,64 +139,64 @@
                       class="course-chip"
                       data-course="JEE Main"
                     >
-                      JEE Main
+                      🚀 JEE Main
                     </button>
                     <button
                       type="button"
                       class="course-chip"
                       data-course="JEE Advanced"
                     >
-                      JEE Advanced
+                      🚀 JEE Adv
                     </button>
                     <button
                       type="button"
                       class="course-chip"
                       data-course="NEET UG"
                     >
-                      NEET UG
+                      🩺 NEET
                     </button>
                     <button type="button" class="course-chip" data-course="CAT">
-                      CAT
+                      📊 CAT
                     </button>
                     <button
                       type="button"
                       class="course-chip"
                       data-course="UPSC CSE"
                     >
-                      UPSC CSE
+                      🏛 UPSC
                     </button>
                     <button
                       type="button"
                       class="course-chip"
                       data-course="GK and Current Affairs"
                     >
-                      GK
+                      🌍 GK
                     </button>
                     <button type="button" class="course-chip" data-course="SAT">
-                      SAT
+                      🇺🇸 SAT
                     </button>
                     <button type="button" class="course-chip" data-course="GRE">
-                      GRE
+                      🎓 GRE
                     </button>
                     <button
                       type="button"
                       class="course-chip"
                       data-course="SSC CGL"
                     >
-                      SSC CGL
+                      🏛 SSC
                     </button>
                     <button
                       type="button"
                       class="course-chip"
                       data-course="Bank PO"
                     >
-                      Bank PO
+                      🏦 Bank PO
                     </button>
                   </div>
                 </div>
 
                 <div class="quiz-field">
-                  <label for="quiz-difficulty">Difficulty</label>
+                  <label for="quiz-difficulty">⚙️ Difficulty</label>
                   <select id="quiz-difficulty">
                     <option value="Medium">Medium</option>
                     <option value="Easy">Easy</option>
@@ -209,7 +205,7 @@
                 </div>
 
                 <div class="quiz-field">
-                  <label for="quiz-format">Question Format</label>
+                  <label for="quiz-format">📝 Question Format</label>
                   <select id="quiz-format">
                     <option value="PYQ">PYQ Style (JEE-like)</option>
                     <option value="Standard">Standard Quiz</option>
@@ -217,7 +213,7 @@
                 </div>
 
                 <div class="quiz-field">
-                  <label for="quiz-mode">Exam Mode</label>
+                  <label for="quiz-mode">📘 Exam Mode</label>
                   <select id="quiz-mode">
                     <option value="PYQ Sprint">PYQ Sprint</option>
                     <option value="Concept Builder">Concept Builder</option>
@@ -228,7 +224,7 @@
                 </div>
 
                 <div class="quiz-field">
-                  <label for="num-questions">Number of Questions</label>
+                  <label for="num-questions">❓ No. of Questions</label>
                   <input
                     type="number"
                     id="num-questions"
@@ -247,8 +243,57 @@
         </div>
       </section>
 
+      <div class="hero-divider"></div>
+
       <section class="quiz-results">
         <div class="container">
+          <div class="exam-timer-bar" id="exam-timer-bar" style="background: var(--card-bg); border: 1px solid var(--border); border-bottom: 3px solid #ef4444; border-radius: 12px; padding: 16px; margin-bottom: 24px; display: none; justify-content: space-between; align-items: center; position: sticky; top: 80px; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 1.5rem;">⏱️</span>
+              <div>
+                <h3 style="margin: 0; font-size: 1rem; color: var(--text-muted);">Time Remaining</h3>
+                <p id="exam-timer-display" style="margin: 0; font-family: monospace; font-size: 1.5rem; font-weight: bold; color: #ef4444;">00:00</p>
+              </div>
+            </div>
+            <button class="btn" id="btn-force-submit" type="button" style="background: var(--card-bg); color: #ef4444; border-color: #ef4444;">End Exam</button>
+          </div>
+          <div class="quiz-progress" id="quiz-progress" hidden>
+            <div class="quiz-progress-header">
+              <div>
+                <h3>Attempt Progress</h3>
+                <p class="quiz-progress-note" id="quiz-progress-note">
+                  Start answering to track your accuracy.
+                </p>
+              </div>
+              <a href="analyze.html" class="btn btn-outline"
+                >View Analysis</a
+              >
+            </div>
+            <div class="quiz-progress-stats">
+              <div class="quiz-progress-stat">
+                <strong id="quiz-progress-attempted">0</strong>
+                <span>Attempted</span>
+              </div>
+              <div class="quiz-progress-stat">
+                <strong id="quiz-progress-correct">0</strong>
+                <span>Correct</span>
+              </div>
+              <div class="quiz-progress-stat">
+                <strong id="quiz-progress-wrong">0</strong>
+                <span>Wrong</span>
+              </div>
+              <div class="quiz-progress-stat">
+                <strong id="quiz-progress-accuracy">0%</strong>
+                <span>Accuracy</span>
+              </div>
+            </div>
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+            <p class="quiz-progress-meta" id="quiz-progress-meta">
+              0 of 0 questions attempted
+            </p>
+          </div>
           <div id="quiz-output" class="quiz-output" aria-live="polite">
             <div class="quiz-placeholder">
               <h3>Ready when you are</h3>
@@ -262,6 +307,11 @@
       </section>
     </main>
 
+    <button type="button" class="floating-generate-btn btn" onclick="document.querySelector('#quiz-form .quiz-submit').click();">
+      Generate Quiz ▶
+    </button>
+
+    <script src="js/config.js"></script>
     <script src="js/quiz.js?v=20260306"></script>
     <script src="js/site-enhancements.js?v=20260306"></script>
   </body>

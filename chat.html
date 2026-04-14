@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gyaani AI - Chat with Exam Gyan</title>
+    <meta
+      name="description"
+      content="Chat with Gyaani, the AI study assistant powered by Exam Gyan to help you generate questions, compare exams and build study schedules."
+    />
+    <meta name="theme-color" content="#07142a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/chat.css" />
+    <style>
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .profile-link {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .profile-link:hover {
+        color: var(--accent-hover);
+      }
+      .logout-link {
+        color: #ef4444;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 500;
+      }
+      .logout-link:hover {
+        color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a class="active" href="chat.html">Gyaani AI</a>
+          <a href="login.html" id="login-link">Login</a>
+          <a class="profile-link" href="user-profile.html" id="profile-link" style="display: none">Profile</a>
+          <a class="logout-link" href="#" id="logout-link" style="display: none">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="chat-wrapper">
+      <aside class="chat-sidebar" id="chat-sidebar">
+        <button class="new-chat-btn"><span>+</span> New Chat</button>
+        <div class="sidebar-tools">
+          <button class="sidebar-tool-btn">📘 Study Roadmap</button>
+          <button class="sidebar-tool-btn">📝 Generate Questions</button>
+          <button class="sidebar-tool-btn">📊 Track Progress</button>
+          <button class="sidebar-tool-btn">⚖️ Compare Exams</button>
+          <button class="sidebar-tool-btn">🧠 AI Notes</button>
+        </div>
+      </aside>
+
+      <div class="chat-container">
+        <div class="chat-header-banner">
+          <div class="chat-avatar">✨</div>
+          <span>Gyaani AI Assistant</span>
+        </div>
+        <div class="chat-box" id="chat-box">
+          <div class="message bot">
+            <p>Hi! I'm Gyaani, your personal exam preparation assistant. I can help you build study roadmaps, generate practice questions, and compare exams. What would you like to do?</p>
+          </div>
+        </div>
+        <div class="chat-input-wrapper">
+          <div class="chat-quick-prompts" id="quick-prompts">
+            <button class="quick-prompt-btn" data-prompt="I am preparing for JEE Main. Can you help me create a 3-month study schedule prioritizing high-weightage topics?">📅 Study Roadmap</button>
+            <button class="quick-prompt-btn" data-prompt="Can you generate 5 MCQs on modern physics for JEE Mains level?">📝 Generate Questions</button>
+            <button class="quick-prompt-btn" data-prompt="Compare CAT and XAT exams. Focus on difficulty and college options.">⚖️ Compare Exams</button>
+            <button class="quick-prompt-btn" data-prompt="What are some good gamification ideas for tracking mock test performance?">💡 Study Tracking</button>
+          </div>
+          <form class="chat-input" id="chat-form">
+            <input
+              type="text"
+              id="user-input"
+              placeholder="Message Gyaani..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="send-btn" aria-label="Send Message">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 20px;
+        "
+      >
+        <p style="margin: 0">
+          Exam Gyan - Your guide to exams worldwide. Always apply via official
+          links.
+        </p>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="accept-terms.html">Accept Terms</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (AuthAPI.isAuthenticated()) {
+          document.getElementById("login-link").style.display = "none";
+          document.getElementById("profile-link").style.display =
+            "inline-block";
+          document.getElementById("logout-link").style.display = "inline-block";
+        }
+        document
+          .getElementById("logout-link")
+          .addEventListener("click", (e) => {
+            e.preventDefault();
+            if (confirm("Are you sure you want to logout?")) {
+              AuthAPI.logout();
+              window.location.href = "login.html";
+            }
+          });
+      });
+
+      const chatBox = document.getElementById("chat-box");
+      const chatForm = document.getElementById("chat-form");
+      const userInput = document.getElementById("user-input");
+      const sendBtn = document.getElementById("send-btn");
+      const quickPrompts = document.querySelectorAll(".quick-prompt-btn");
+
+      function addMessage(text, sender) {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = `message ${sender}`;
+        
+        if (sender === "bot") {
+          // Use marked for rich markdown rendering
+          msgDiv.innerHTML = marked.parse(text);
+        } else {
+          // Simple escaping and line breaks for user messages
+          let formattedText = text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\n/g, "<br/>");
+          msgDiv.innerHTML = `<p>${formattedText}</p>`;
+        }
+        
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return msgDiv;
+      }
+
+      async function sendMessage(text) {
+        if (!text.trim()) {
+          alert("Please enter a message first!");
+          return;
+        }
+        
+        addMessage(text, "user");
+        userInput.value = "";
+        sendBtn.disabled = true;
+        
+        const loadingMsg = document.createElement("div");
+        loadingMsg.className = "message bot loading";
+        loadingMsg.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+        chatBox.appendChild(loadingMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        const API_BASE = (window.EXAMGYAN_API_BASE || (window.location.port === "5001" ? window.location.origin : "http://localhost:5001")).replace(/\/$/, "");
+
+        try {
+          const response = await fetch(`${API_BASE}/chat`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ message: text }),
+          });
+          
+          const data = await response.json();
+          chatBox.removeChild(loadingMsg);
+          
+          if (response.ok && data.reply) {
+            addMessage(data.reply, "bot");
+          } else {
+            addMessage("Error: " + (data.error || "Failed to generate a reply."), "bot");
+          }
+        } catch (error) {
+          chatBox.removeChild(loadingMsg);
+          addMessage("Error: Unable to connect to the server. Please try again.", "bot");
+        } finally {
+          sendBtn.disabled = false;
+        }
+      }
+
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendMessage(userInput.value);
+      });
+
+      quickPrompts.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sendMessage(btn.dataset.prompt);
+          // Optional: hide quick prompts entirely after first message
+          const qpContainer = document.getElementById("quick-prompts");
+          if(qpContainer) qpContainer.style.display = "none";
+        });
+      });
+
+      // New Chat Button
+      const newChatBtn = document.querySelector(".new-chat-btn");
+      if (newChatBtn) {
+        newChatBtn.addEventListener("click", () => {
+          chatBox.innerHTML = `
+          <div class="message bot">
+            <p>Hi! I'm Gyaani, your personal exam preparation assistant. I can help you build study roadmaps, generate practice questions, and compare exams. What would you like to do?</p>
+          </div>`;
+          const qpContainer = document.getElementById("quick-prompts");
+          if (qpContainer) qpContainer.style.display = "flex";
+        });
+      }
+
+      // Sidebar Tool Buttons
+      const sidebarTools = document.querySelectorAll(".sidebar-tool-btn");
+      sidebarTools.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          let text = btn.innerText.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|\p{Emoji}/gu, '').trim();
+          let promptStr = "";
+          
+          if (text.includes("Study Roadmap")) promptStr = "Can you help me build a highly structured 3-month study roadmap for my upcoming exams? I want to focus on high-weightage topics.";
+          else if (text.includes("Generate Questions")) promptStr = "Please generate 5 interactive practice questions on key physics and math concepts.";
+          else if (text.includes("Track Progress")) promptStr = "What are the best methods to track my quiz accuracy and identify weak areas for exam preparation?";
+          else if (text.includes("Compare Exams")) promptStr = "Can you provide a detailed comparison between standard competitive engineering and medical entrance exams, focusing on difficulty and syllabus overlap?";
+          else if (text.includes("AI Notes")) promptStr = "Can you summarize the most commonly asked concepts in recent competitive exams into concise revision notes?";
+          else promptStr = btn.innerText;
+
+          sendMessage(promptStr);
+          
+          // Hide sidebar on mobile after clicking
+          if (window.innerWidth <= 900) {
+              document.getElementById("chat-sidebar").style.display = 'none';
+          }
+        });
+      });
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>

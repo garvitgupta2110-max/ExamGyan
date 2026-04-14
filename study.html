@@ -1,0 +1,2193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Materials – Exam Gyan</title>
+    <meta
+      name="description"
+      content="Access comprehensive study materials, notes, and resources for all entrance exams"
+    />
+    <meta name="theme-color" content="#07142a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+      .study-hero {
+        background: var(--hero-gradient);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .study-hero h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-family: var(--font-display);
+      }
+
+      .study-hero p {
+        font-size: 18px;
+        opacity: 0.95;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      .study-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      .study-section {
+        margin-bottom: 80px;
+      }
+
+      .study-section-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .study-section-title::before {
+        content: "";
+        width: 4px;
+        height: 32px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .study-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+
+      .study-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .study-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent);
+      }
+
+      .study-card-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(var(--accent-rgb), 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 16px;
+      }
+
+      .study-card h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: var(--text-primary);
+      }
+
+      .study-card p {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+
+      .study-card-link {
+        display: inline-block;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: color 0.2s ease;
+      }
+
+      .study-card-link:hover {
+        color: var(--accent-hover);
+      }
+
+      .study-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+
+      .category-btn {
+        padding: 12px 20px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        font-size: 14px;
+      }
+
+      .category-btn:hover,
+      .category-btn.active {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+      }
+
+      .study-tips {
+        background: rgba(var(--accent-rgb), 0.05);
+        border-left: 4px solid var(--accent);
+        padding: 24px;
+        border-radius: 8px;
+        margin: 40px 0;
+      }
+
+      .study-tips h3 {
+        margin-bottom: 16px;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .study-tips ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .study-tips li {
+        padding: 8px 0;
+        color: var(--text-primary);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .study-tips li:before {
+        content: "✓ ";
+        color: var(--accent);
+        font-weight: 600;
+        margin-right: 8px;
+      }
+
+      .featured-resources {
+        background: linear-gradient(135deg, var(--accent) 0%, #0f3a7d 100%);
+        color: white;
+        padding: 40px;
+        border-radius: var(--radius);
+        margin: 40px 0;
+      }
+
+      .featured-resources h3 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .featured-resources p {
+        opacity: 0.95;
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+
+      .btn-cta {
+        display: inline-block;
+        background: white;
+        color: var(--accent);
+        padding: 12px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+
+      .btn-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      /* JEE Papers Section Animations */
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      .jee-papers-section {
+        background: linear-gradient(135deg, rgba(7, 20, 42, 0.8) 0%, rgba(15, 58, 125, 0.6) 100%);
+        border-radius: 20px;
+        padding: 50px 40px;
+        margin: 80px 0;
+        border: 2px solid rgba(var(--accent-rgb), 0.4);
+        box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .jee-papers-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 200%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.5), transparent);
+        pointer-events: none;
+      }
+
+      .jee-papers-section::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: -50%;
+        width: 200%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.5), transparent);
+        pointer-events: none;
+      }
+
+      .jee-papers-header {
+        text-align: center;
+        margin-bottom: 50px;
+        animation: slideInUp 0.6s ease-out;
+        padding-bottom: 30px;
+        border-bottom: 2px solid rgba(var(--accent-rgb), 0.3);
+      }
+
+      .jee-papers-header h2 {
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.8) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .jee-papers-header p {
+        color: rgba(255,255,255,0.85);
+        font-size: 16px;
+        margin: 0;
+      }
+
+      .session-container {
+        margin-bottom: 60px;
+        padding: 0;
+      }
+
+      .session-title {
+        font-size: 20px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent), #0f3a7d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid rgba(var(--accent-rgb), 0.3);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .papers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+        padding: 0;
+      }
+
+      .paper-card {
+        background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+        border: 2px solid rgba(var(--accent-rgb), 0.3);
+        border-radius: 12px;
+        padding: 18px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        animation: slideInUp 0.5s ease-out backwards;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .paper-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+        transition: left 0.5s ease;
+      }
+
+      .paper-card:hover::before {
+        left: 100%;
+      }
+
+      .paper-card:nth-child(1) { animation-delay: 0.1s; }
+      .paper-card:nth-child(2) { animation-delay: 0.15s; }
+      .paper-card:nth-child(3) { animation-delay: 0.2s; }
+      .paper-card:nth-child(4) { animation-delay: 0.25s; }
+      .paper-card:nth-child(5) { animation-delay: 0.3s; }
+      .paper-card:nth-child(6) { animation-delay: 0.35s; }
+
+      .paper-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 25px 50px rgba(var(--accent-rgb), 0.3);
+        border-color: var(--accent);
+        background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.15) 0%, rgba(var(--accent-rgb), 0.05) 100%);
+      }
+
+      .paper-card-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .paper-icon {
+        font-size: 26px;
+        min-width: 32px;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+      }
+
+      .paper-info {
+        flex: 1;
+      }
+
+      .paper-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+        line-height: 1.3;
+      }
+
+      .paper-size {
+        font-size: 12px;
+        color: rgba(255,255,255,0.8);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .size-badge {
+        background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.3), rgba(var(--accent-rgb), 0.1));
+        color: #4dd9ff;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 11px;
+        border: 1px solid rgba(var(--accent-rgb), 0.4);
+      }
+
+      .paper-footer {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .download-btn {
+        background: linear-gradient(135deg, var(--accent), #0f3a7d);
+        color: white;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(var(--accent-rgb), 0.4);
+      }
+
+      .view-solution {
+        font-size: 12px;
+        color: #4dd9ff;
+        text-decoration: none;
+        font-weight: 700;
+        transition: color 0.2s ease;
+      }
+
+      .view-solution:hover {
+        color: #ffffff;
+      }
+
+      @media (max-width: 768px) {
+        .study-hero h1 {
+          font-size: 36px;
+        }
+
+        .study-section-title {
+          font-size: 24px;
+        }
+
+        .study-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .jee-papers-section {
+          padding: 30px 20px;
+          margin: 60px 0;
+        }
+
+        .jee-papers-header {
+          margin-bottom: 35px;
+          padding-bottom: 20px;
+        }
+
+        .jee-papers-header h2 {
+          font-size: 22px;
+        }
+
+        .jee-papers-header p {
+          font-size: 14px;
+        }
+
+        .session-title {
+          font-size: 16px;
+          margin-bottom: 18px;
+          padding-bottom: 12px;
+        }
+
+        .papers-grid {
+          grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+          gap: 14px;
+        }
+
+        .paper-card {
+          padding: 14px;
+        }
+
+        .paper-card-header {
+          gap: 10px;
+        }
+
+        .paper-icon {
+          font-size: 22px;
+        }
+
+        .paper-title {
+          font-size: 13px;
+        }
+
+        .paper-size {
+          font-size: 11px;
+        }
+
+        .size-badge {
+          font-size: 10px;
+          padding: 3px 8px;
+        }
+
+        .paper-footer {
+          margin-top: 10px;
+          padding-top: 10px;
+        }
+
+        .view-solution {
+          font-size: 11px;
+        }
+      }
+
+      /* Gemini Problem Solver Styles */
+      .gemini-solver-section {
+        padding: 80px 20px;
+        background: linear-gradient(135deg, rgba(13, 110, 253, 0.05) 0%, rgba(111, 66, 193, 0.05) 100%);
+      }
+
+      .gemini-solver-section .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .gemini-solver-section h2 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        background: linear-gradient(135deg, var(--accent), #4dd9ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .gemini-solver-section .section-header > p {
+        font-size: 16px;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .solver-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .problem-panel,
+      .solution-panel {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .panel-header h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0;
+        color: var(--text-primary);
+      }
+
+      .panel-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--accent), #4dd9ff);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 24px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .input-area {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .problem-textarea {
+        width: 100%;
+        padding: 15px;
+        background: var(--input-bg, rgba(255, 255, 255, 0.05));
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        color: var(--text-primary);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .problem-textarea::placeholder {
+        color: var(--text-secondary);
+      }
+
+      .problem-textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(77, 217, 255, 0.1);
+      }
+
+      .input-options {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .file-upload-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: var(--card-bg);
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+      }
+
+      .file-upload-label:hover {
+        border-color: var(--accent);
+        background: rgba(77, 217, 255, 0.05);
+      }
+
+      .upload-icon {
+        font-size: 16px;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #4dd9ff);
+        color: white;
+        flex: 1;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(77, 217, 255, 0.3);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .btn-secondary {
+        background: var(--card-bg);
+        border: 2px solid var(--border-color);
+        color: var(--text-primary);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        background: rgba(77, 217, 255, 0.05);
+      }
+
+      .btn-small {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .btn-icon {
+        font-size: 16px;
+      }
+
+      /* Lectures Modal Styles */
+      .lectures-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      .lectures-modal.active {
+        display: flex;
+      }
+
+      .lectures-modal-content {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        width: 100%;
+        max-width: 1000px;
+        max-height: 85vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .lectures-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: var(--card-bg);
+        z-index: 10;
+      }
+
+      .lectures-modal-header h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .lectures-close-btn {
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--text-secondary);
+        transition: color 0.2s ease;
+    padding: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lectures-close-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .lectures-filter {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: rgba(77, 217, 255, 0.02);
+      }
+
+      .lecture-filter-btn {
+        padding: 8px 16px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 13px;
+        transition: all 0.2s ease;
+      }
+
+      .lecture-filter-btn:hover,
+      .lecture-filter-btn.active {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+      }
+
+      .lectures-grid {
+        padding: 24px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .lecture-card {
+        background: linear-gradient(135deg, rgba(77, 217, 255, 0.05) 0%, rgba(111, 66, 193, 0.05) 100%);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .lecture-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(77, 217, 255, 0.2);
+        border-color: var(--accent);
+      }
+
+      .lecture-thumbnail {
+        width: 100%;
+        height: 160px;
+        background: linear-gradient(135deg, var(--accent), #0f3a7d);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .lecture-thumbnail::after {
+        content: "▶";
+        position: absolute;
+        font-size: 40px;
+        color: rgba(255, 255, 255, 0.8);
+        transition: all 0.3s ease;
+      }
+
+      .lecture-card:hover .lecture-thumbnail::after {
+        transform: scale(1.2);
+        color: white;
+      }
+
+      .lecture-info {
+        padding: 16px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .lecture-category {
+        display: inline-block;
+        background: rgba(77, 217, 255, 0.15);
+        color: var(--accent);
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        width: fit-content;
+      }
+
+      .lecture-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+
+      .lecture-meta {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+        display: flex;
+        gap: 12px;
+      }
+
+      .lecture-description {
+        font-size: 13px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+        margin-bottom: 12px;
+        flex: 1;
+      }
+
+      .lecture-action {
+        background: linear-gradient(135deg, var(--accent), #4dd9ff);
+        color: white;
+        padding: 10px 16px;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 12px;
+        transition: all 0.2s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .lecture-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(77, 217, 255, 0.3);
+      }
+
+      .empty-lectures {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-secondary);
+      }
+
+      .empty-lectures p {
+        font-size: 16px;
+        margin: 0;
+      }
+
+      @media (max-width: 768px) {
+        .lectures-modal-content {
+          max-width: 95vw;
+        }
+        
+        .lectures-grid {
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 16px;
+          padding: 16px;
+        }
+        
+        .lectures-filter {
+          padding: 16px;
+          gap: 10px;
+        }
+        
+        .lectures-modal-header {
+          padding: 16px;
+        }
+        
+        .lectures-modal-header h2 {
+          font-size: 18px;
+        }
+      }
+
+      .api-key-section {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(77, 217, 255, 0.05);
+        border: 1px solid rgba(77, 217, 255, 0.2);
+        border-radius: 12px;
+      }
+
+      .api-key-toggle {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        user-select: none;
+      }
+
+      details summary::marker {
+        color: var(--accent);
+      }
+
+      .api-key-form {
+        margin-top: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .api-key-input {
+        width: 100%;
+        padding: 10px 12px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--text-primary);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+      }
+
+      .api-key-input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      .api-key-hint {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin: 0;
+      }
+
+      .api-key-hint a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .api-key-hint a:hover {
+        text-decoration: underline;
+      }
+
+      .solution-content {
+        flex: 1;
+        overflow-y: auto;
+        max-height: 600px;
+      }
+
+      .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 300px;
+        color: var(--text-secondary);
+      }
+
+      .empty-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+        opacity: 0.6;
+      }
+
+      .empty-state p {
+        text-align: center;
+        max-width: 250px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .solution-messages {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .message {
+        display: flex;
+        gap: 12px;
+        animation: slideInUp 0.4s ease;
+      }
+
+      .message.user {
+        justify-content: flex-end;
+      }
+
+      .message.assistant {
+        justify-content: flex-start;
+      }
+
+      .message-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .message.user .message-avatar {
+        background: rgba(77, 217, 255, 0.2);
+      }
+
+      .message.assistant .message-avatar {
+        background: rgba(111, 66, 193, 0.2);
+      }
+
+      .message-content {
+        max-width: 85%;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .message.user .message-content {
+        background: var(--accent);
+        color: white;
+        border-radius: 12px 4px 12px 12px;
+      }
+
+      .message.assistant .message-content {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        border-radius: 4px 12px 12px 12px;
+      }
+
+      .message.assistant .message-content code {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+      }
+
+      .message.assistant .message-content pre {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 10px;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-size: 12px;
+      }
+
+      .loading-spinner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 300px;
+        gap: 20px;
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(77, 217, 255, 0.2);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .loading-spinner p {
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      .solution-section {
+        margin-bottom: 20px;
+      }
+
+      .solution-section h4 {
+        color: var(--accent);
+        margin-bottom: 10px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .step-card {
+        background: rgba(77, 217, 255, 0.05);
+        border: 1px solid rgba(77, 217, 255, 0.2);
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 8px 0;
+        font-size: 14px;
+        line-height: 1.5;
+        transition: all 0.2s ease;
+      }
+
+      .step-card:hover {
+        background: rgba(77, 217, 255, 0.1);
+        border-color: rgba(77, 217, 255, 0.4);
+      }
+
+      .usage-guide {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 40px 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .usage-guide h3 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: var(--text-primary);
+        text-align: center;
+      }
+
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .guide-card {
+        padding: 25px;
+        background: rgba(77, 217, 255, 0.05);
+        border: 1px solid rgba(77, 217, 255, 0.2);
+        border-radius: 12px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .guide-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+        background: rgba(77, 217, 255, 0.1);
+      }
+
+      .guide-number {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--accent), #4dd9ff);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        margin: 0 auto 15px;
+      }
+
+      .guide-card h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 10px;
+        color: var(--text-primary);
+      }
+
+      .guide-card p {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .solver-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .gemini-solver-section {
+          padding: 50px 15px;
+        }
+
+        .gemini-solver-section h2 {
+          font-size: 28px;
+        }
+
+        .problem-panel,
+        .solution-panel {
+          padding: 20px;
+        }
+
+        .guide-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .message-content {
+          max-width: 100%;
+        }
+
+        .input-options {
+          flex-direction: column;
+        }
+
+        .btn-primary {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a class="active" href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="chat.html">Gyaani AI</a>
+          <a href="login.html" id="login-link">Login</a>
+          <a class="profile-link" href="user-profile.html" id="profile-link" style="display: none">Profile</a>
+          <a class="logout-link" href="#" id="logout-link" style="display: none">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="study-hero">
+        <h1>Study Materials & Resources</h1>
+        <p>
+          Comprehensive study notes, practice problems, and learning resources
+          to help you ace your entrance exams.
+        </p>
+      </section>
+
+      <!-- Main Study Section -->
+      <section class="study-container">
+        <!-- Study Categories -->
+        <div class="study-section">
+          <h2 class="study-section-title">Popular Study Categories</h2>
+          <div class="study-categories">
+            <button class="category-btn active">All</button>
+            <button class="category-btn">Mathematics</button>
+            <button class="category-btn">Physics</button>
+            <button class="category-btn">Chemistry</button>
+            <button class="category-btn">Biology</button>
+            <button class="category-btn">English</button>
+            <button class="category-btn">Reasoning</button>
+            <button class="category-btn">General Knowledge</button>
+          </div>
+        </div>
+
+        <!-- Featured Resources -->
+        <div class="featured-resources">
+          <h3>📚 Featured Study Resource</h3>
+          <p>
+            Start with our comprehensive exam prep guides. Perfect for beginners
+            and experienced learners alike. Get access to curated notes,
+            question banks, and expert tips.
+          </p>
+          <a href="subscriptions.html" class="btn-cta">Explore Premium Materials</a>
+        </div>
+
+        <!-- Study Materials -->
+        <div class="study-section">
+          <h2 class="study-section-title">Study Materials</h2>
+          <div class="study-grid">
+            <div class="study-card">
+              <div class="study-card-icon">📝</div>
+              <h3>Detailed Notes</h3>
+              <p>
+                Comprehensive subject notes prepared by experts. Covers all
+                topics with clear explanations and diagrams.
+              </p>
+              <a href="subscriptions.html" class="study-card-link">Access Notes →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">❓</div>
+              <h3>Question Banks</h3>
+              <p>
+                Thousands of practice questions organized by topic and
+                difficulty. Get instant feedback and detailed solutions.
+              </p>
+              <a href="quiz.html" class="study-card-link">Practice Now →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">🎯</div>
+              <h3>Mock Tests</h3>
+              <p>
+                Full-length mock exams with real exam patterns. Track your
+                progress and identify weak areas.
+              </p>
+              <a href="quiz.html" class="study-card-link">Take Mock Test →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">📊</div>
+              <h3>Performance Analytics</h3>
+              <p>
+                Detailed performance reports with insights into your strong and
+                weak areas. Get personalized recommendations.
+              </p>
+              <a href="analyze.html" class="study-card-link">View Analytics →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">🤖</div>
+              <h3>AI Study Assistant</h3>
+              <p>
+                Chat with our Gyaani AI for instant answers to your questions.
+                Get personalized study guidance anytime.
+              </p>
+              <a href="chat.html" class="study-card-link">Chat Now →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">📚</div>
+              <h3>Reference Books</h3>
+              <p>
+                Curated list of best reference books for each subject and exam.
+                NCERT guides, standard textbooks, and more.
+              </p>
+              <a href="subscriptions.html" class="study-card-link">View Recommendations →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Tips -->
+        <div class="study-tips">
+          <h3>💡 Study Tips for Success</h3>
+          <ul>
+            <li>Create a consistent study schedule and stick to it</li>
+            <li>
+              Focus on understanding concepts rather than memorizing facts
+            </li>
+            <li>Use active recall and spaced repetition techniques</li>
+            <li>Take regular breaks to maintain focus and reduce stress</li>
+            <li>Practice with time limits similar to actual exams</li>
+            <li>Review weak areas regularly and track your progress</li>
+            <li>Join study groups to share knowledge and stay motivated</li>
+            <li>Get enough sleep, exercise, and maintain a healthy diet</li>
+          </ul>
+        </div>
+
+        <!-- Exam-Specific Study -->
+        <div class="study-section">
+          <h2 class="study-section-title">Exam-Specific Study Plans</h2>
+          <div class="study-grid">
+            <div class="study-card">
+              <div class="study-card-icon">🔬</div>
+              <h3>JEE Main & Advanced</h3>
+              <p>
+                Complete study materials for JEE entrance exam. Physics,
+                Chemistry, and Mathematics resources included.
+              </p>
+              <a href="exam.html?id=jee-main" class="study-card-link">View JEE Materials →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">🏥</div>
+              <h3>NEET</h3>
+              <p>
+                Medical entrance exam preparation. Biology, Chemistry, and
+                Physics study resources for NEET aspirants.
+              </p>
+              <a href="exam.html?id=neet-ug" class="study-card-link">View NEET Materials →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">📖</div>
+              <h3>CAT & MBA</h3>
+              <p>
+                MBA entrance preparation with quantitative aptitude, verbal
+                ability, and logical reasoning resources.
+              </p>
+              <a href="exam.html?id=cat" class="study-card-link">View CAT Materials →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">🌍</div>
+              <h3>SAT & International</h3>
+              <p>
+                Resources for international entrance exams including SAT, ACT,
+                GRE, and GMAT preparation materials.
+              </p>
+              <a href="exams.html" class="study-card-link">View International →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">👨‍⚖️</div>
+              <h3>UPSC & Government</h3>
+              <p>
+                Civil services, railway, and banking exam preparation with
+                current affairs and general knowledge.
+              </p>
+              <a href="exam.html?id=upsc-cse" class="study-card-link">View Government Exams →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">💼</div>
+              <h3>Professional Exams</h3>
+              <p>
+                CA, CS, CMA, and other professional course entrance exam
+                materials and resources.
+              </p>
+              <a href="exams.html" class="study-card-link">View Professional Exams →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Resources -->
+        <div class="study-section">
+          <h2 class="study-section-title">Learning Resources</h2>
+          <div class="study-grid">
+            <div class="study-card">
+              <div class="study-card-icon">🎥</div>
+              <h3>Video Lectures</h3>
+              <p>
+                High-quality video lectures from expert educators. Watch at
+                your own pace with transcripts and notes.
+              </p>
+              <a href="#" class="study-card-link" onclick="openLecturesModal(event)">Watch Videos →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">📄</div>
+              <h3>Study Guides</h3>
+              <p>
+                Downloadable PDF guides with key concepts, formulas, and
+                revision notes for quick reference.
+              </p>
+              <a href="subscriptions.html" class="study-card-link">Download Guides →</a>
+            </div>
+
+            <div class="study-card">
+              <div class="study-card-icon">✍️</div>
+              <h3>Previous Papers</h3>
+              <p>
+                Past year question papers with solutions. Understand exam
+                patterns and practice with actual questions.
+              </p>
+              <a href="#jee-papers-section" class="study-card-link" onclick="scrollToPapers(event)">View Papers →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- JEE Previous Papers Section with Animations -->
+        <div class="jee-papers-section" id="jee-papers-section">
+          <div class="jee-papers-header">
+            <h2>📚 JEE Previous Papers 2021</h2>
+            <p>Download and practice with official question papers and solutions</p>
+          </div>
+
+          <!-- Session 1 -->
+          <div class="session-container">
+            <div class="session-title">🌅 Session 1 – February 2021</div>
+            <div class="papers-grid">
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">24 Feb 2021<br>Morning Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.45 MB</span>
+                  <a href="pdfs/jee-papers/session-1-2021/JEE%20Mains%20Question%20Paper%2024%20February%202021%20Morning%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">24 Feb 2021<br>Evening Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.41 MB</span>
+                  <a href="pdfs/jee-papers/session-1-2021/JEE%20Mains%20Question%20Paper%2024%20February%202021%20Evening%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">25 Feb 2021<br>Morning Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.48 MB</span>
+                  <a href="pdfs/jee-papers/session-1-2021/JEE%20Mains%20Question%20Paper%2025%20February%202021%20Morning%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">25 Feb 2021<br>Evening Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.54 MB</span>
+                  <a href="pdfs/jee-papers/session-1-2021/JEE%20Mains%20Question%20Paper%2025%20February%202021%20Evening%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">26 Feb 2021<br>Morning Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.45 MB</span>
+                  <a href="pdfs/jee-papers/session-1-2021/JEE%20Mains%20Question%20Paper%2026%20February%202021%20Morning%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">26 Feb 2021<br>Evening Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.68 MB</span>
+                  <a href="pdfs/jee-papers/session-1-2021/JEE%20Mains%20Question%20Paper%2026%20February%202021%20Evening%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session 2 -->
+          <div class="session-container">
+            <div class="session-title">🌙 Session 2 – March 2021</div>
+            <div class="papers-grid">
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">16 Mar 2021<br>Morning Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.42 MB</span>
+                  <a href="pdfs/jee-papers/session-2-2021/JEE%20Mains%20Question%20Paper%2016%20March%202021%20Morning%20Shift%20–%20PDF%20with%20Solution%20(1).pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">16 Mar 2021<br>Evening Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.55 MB</span>
+                  <a href="pdfs/jee-papers/session-2-2021/JEE%20Mains%20Question%20Paper%2016%20March%202021%20Evening%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">17 Mar 2021<br>Morning Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.57 MB</span>
+                  <a href="pdfs/jee-papers/session-2-2021/JEE%20Mains%20Question%20Paper%2017%20March%202021%20Morning%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">17 Mar 2021<br>Evening Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.52 MB</span>
+                  <a href="pdfs/jee-papers/session-2-2021/JEE%20Mains%20Question%20Paper%2017%20March%202021%20Evening%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">18 Mar 2021<br>Morning Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.48 MB</span>
+                  <a href="pdfs/jee-papers/session-2-2021/JEE%20Mains%20Question%20Paper%2018%20March%202021%20Morning%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-header">
+                  <div class="paper-icon">📄</div>
+                  <div class="paper-info">
+                    <div class="paper-title">18 Mar 2021<br>Evening Shift</div>
+                    <div class="paper-size">JEE Mains Exam</div>
+                  </div>
+                </div>
+                <div class="paper-footer">
+                  <span class="size-badge">0.55 MB</span>
+                  <a href="pdfs/jee-papers/session-2-2021/JEE%20Mains%20Question%20Paper%2018%20March%202021%20Evening%20Shift%20–%20PDF%20with%20Solution.pdf" target="_blank" class="view-solution">View →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gemini Problem Solver Section -->
+      <section class="gemini-solver-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>AI Problem Solver powered by Gemini</h2>
+            <p>Get step-by-step solutions to your exam problems using advanced AI</p>
+          </div>
+
+          <div class="solver-container">
+            <!-- Problem Input Panel -->
+            <div class="problem-panel">
+              <div class="panel-header">
+                <h3>Enter Your Problem</h3>
+                <span class="panel-badge">Step 1</span>
+              </div>
+
+              <div class="input-area">
+                <textarea 
+                  id="problemInput" 
+                  class="problem-textarea" 
+                  placeholder="Paste your problem here or ask a question...&#10;e.g., Find the derivative of x² + 3x - 5"
+                  rows="8"></textarea>
+                
+                <div class="input-options">
+                  <label class="file-upload-label">
+                    <input type="file" id="problemImage" accept="image/*" class="file-input" hidden>
+                    <span class="upload-icon">📷</span>
+                    <span>Upload Image</span>
+                  </label>
+                  <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                  <button id="submitBtn" class="btn btn-primary">
+                    <span class="btn-icon">✨</span>
+                    Get Solution
+                  </button>
+                </div>
+              </div>
+
+              <div class="api-key-section" id="apiKeySection" style="display: none;">
+                <details>
+                  <summary class="api-key-toggle">🔑 Configure Gemini API</summary>
+                  <div class="api-key-form">
+                    <input 
+                      type="password" 
+                      id="apiKeyInput" 
+                      class="api-key-input" 
+                      placeholder="Enter your Google Gemini API key here"
+                    >
+                    <p class="api-key-hint">
+                      Get your free API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a>. Your key is stored locally in your browser.
+                    </p>
+                    <button id="saveApiKeyBtn" class="btn btn-small">Save API Key</button>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Solution Display Panel -->
+            <div class="solution-panel">
+              <div class="panel-header">
+                <h3>Solution</h3>
+                <span class="panel-badge">Step 2</span>
+              </div>
+
+              <div id="solutionContainer" class="solution-content">
+                <div class="empty-state">
+                  <div class="empty-icon">💡</div>
+                  <p>Enter a problem and click "Get Solution" to see step-by-step explanations powered by Gemini AI</p>
+                </div>
+              </div>
+
+              <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing your problem...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usage Guide -->
+          <div class="usage-guide">
+            <h3>How to Use</h3>
+            <div class="guide-grid">
+              <div class="guide-card">
+                <div class="guide-number">1</div>
+                <h4>Configure API</h4>
+                <p>Add your Google Gemini API key in the configuration section above</p>
+              </div>
+              <div class="guide-card">
+                <div class="guide-number">2</div>
+                <h4>Enter Problem</h4>
+                <p>Paste your exam question, problem, or concept in the text area</p>
+              </div>
+              <div class="guide-card">
+                <div class="guide-number">3</div>
+                <h4>Get Solution</h4>
+                <p>Click "Get Solution" to receive AI-generated step-by-step explanations</p>
+              </div>
+              <div class="guide-card">
+                <div class="guide-number">4</div>
+                <h4>Learn & Practice</h4>
+                <p>Review explanations and test your understanding with similar problems</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Lectures Modal -->
+    <div id="lecturesModal" class="lectures-modal">
+      <div class="lectures-modal-content">
+        <div class="lectures-modal-header">
+          <h2>📚 Video Lectures</h2>
+          <button class="lectures-close-btn" onclick="closeLecturesModal()">&times;</button>
+        </div>
+        
+        <div class="lectures-filter">
+          <button class="lecture-filter-btn active" onclick="filterLectures('all')">All Lectures</button>
+          <button class="lecture-filter-btn" onclick="filterLectures('mathematics')">Mathematics</button>
+          <button class="lecture-filter-btn" onclick="filterLectures('physics')">Physics</button>
+          <button class="lecture-filter-btn" onclick="filterLectures('chemistry')">Chemistry</button>
+          <button class="lecture-filter-btn" onclick="filterLectures('biology')">Biology</button>
+          <button class="lecture-filter-btn" onclick="filterLectures('reasoning')">Reasoning</button>
+        </div>
+        
+        <div class="lectures-grid" id="lecturesGrid">
+          <!-- Lectures will be populated here by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Exam Gyan</h4>
+          <p>Your gateway to entrance exams worldwide</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-section">
+          <h4>Resources</h4>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Exam Gyan. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+    <script>
+      // Gemini Problem Solver Script
+      const GEMINI_API_KEY_STORAGE = 'exam_gyan_gemini_api_key';
+      const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+
+      // DOM Elements
+      const problemInput = document.getElementById('problemInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const solutionContainer = document.getElementById('solutionContainer');
+      const loadingSpinner = document.getElementById('loadingSpinner');
+      const apiKeyInput = document.getElementById('apiKeyInput');
+      const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+      const problemImage = document.getElementById('problemImage');
+
+      // Scroll to Papers Section
+      function scrollToPapers(event) {
+        event.preventDefault();
+        const papersSection = document.getElementById('jee-papers-section');
+        if (papersSection) {
+          papersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // Initialize
+      document.addEventListener('DOMContentLoaded', function() {
+        loadApiKey();
+        attachEventListeners();
+      });
+
+      function attachEventListeners() {
+        submitBtn.addEventListener('click', handleSubmit);
+        clearBtn.addEventListener('click', clearInput);
+        saveApiKeyBtn.addEventListener('click', saveApiKey);
+        problemImage.addEventListener('change', handleImageUpload);
+      }
+
+      function loadApiKey() {
+        const savedKey = localStorage.getItem(GEMINI_API_KEY_STORAGE);
+        if (savedKey) {
+          apiKeyInput.value = savedKey;
+          saveApiKeyBtn.textContent = '✓ API Key Saved';
+        } else {
+          // Pre-populate with default key for testing
+          const defaultKey = 'AIzaSyAFrKl2wKJH23l8JvQw9pRrxaZOrpGvGT0';
+          apiKeyInput.value = defaultKey;
+          localStorage.setItem(GEMINI_API_KEY_STORAGE, defaultKey);
+          saveApiKeyBtn.textContent = '✓ API Key Saved';
+        }
+      }
+
+      function saveApiKey() {
+        const key = apiKeyInput.value.trim();
+        if (!key) {
+          alert('Please enter your Gemini API key');
+          return;
+        }
+        localStorage.setItem(GEMINI_API_KEY_STORAGE, key);
+        saveApiKeyBtn.textContent = '✓ API Key Saved';
+        setTimeout(() => {
+          saveApiKeyBtn.textContent = 'Save API Key';
+        }, 2000);
+      }
+
+      function getApiKey() {
+        return localStorage.getItem(GEMINI_API_KEY_STORAGE);
+      }
+
+      function clearInput() {
+        problemInput.value = '';
+        problemInput.focus();
+      }
+
+      function handleImageUpload(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            // Add image reference to textarea
+            problemInput.value += '\\n[Image uploaded: ' + file.name + ']';
+            problemInput.focus();
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      async function handleSubmit() {
+        const problem = problemInput.value.trim();
+        
+        if (!problem) {
+          alert('Please enter your problem');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        showLoading(true);
+        solutionContainer.innerHTML = '';
+
+        const API_BASE = (window.EXAMGYAN_API_BASE || (window.location.port === "5001" ? window.location.origin : "http://localhost:5001")).replace(/\/$/, "");
+
+        try {
+          const response = await fetch(`${API_BASE}/chat`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ 
+              message: `Solve this problem step by step: ${problem}` 
+            }),
+          });
+          
+          const data = await response.json();
+          
+          if (response.ok && data.reply) {
+            displaySolution(problem, data.reply);
+          } else {
+            displayError(data.error || "Failed to generate a reply.");
+          }
+        } catch (error) {
+          displayError("Unable to connect to the server. Please try again.");
+        } finally {
+          submitBtn.disabled = false;
+          showLoading(false);
+        }
+      }
+
+      async function getSolutionFromGemini(problem, apiKey) {
+        const prompt = `You are an expert exam preparation tutor with 20+ years of experience. Your responsibility is to provide ACCURATE, WELL-VERIFIED solutions.
+
+STUDENT'S PROBLEM:
+"${problem}"
+
+INSTRUCTIONS - Follow these STRICTLY:
+
+1. VERIFY ACCURACY:
+   - Double-check all calculations before providing
+   - Verify formulas and concepts are correct
+   - Test your answer with a different method if possible
+
+2. STEP-BY-STEP SOLUTION (REQUIRED):
+   - Break problem into clear, numbered steps
+   - Show ALL working and calculations
+   - Explain what you're doing at each step
+   - Use proper mathematical notation
+   - Format: STEP 1: [Description] → [Work] → [Result]
+
+3. CONCEPT EXPLANATION:
+   - Explain the underlying concepts clearly
+   - Connect steps to relevant formulas/theorems
+   - Explain WHY we use this approach
+
+4. COMMON MISTAKES:
+   - List 2-3 common errors students make
+   - Explain why they're wrong
+   - How to avoid them
+
+5. VERIFICATION:
+   - Check if the answer makes sense
+   - Verify using alternative method
+   - Confirm units/dimensions are correct
+
+6. PRACTICE TIPS:
+   - Similar problem types to practice
+   - Key points to remember
+   - Study strategy for this concept
+
+FORMAT YOUR ANSWER AS:
+---
+SOLUTION STEPS:
+[Numbered steps with full working]
+
+KEY CONCEPT:
+[Explanation of underlying concept]
+
+COMMON MISTAKES:
+[List of typical errors]
+
+FINAL ANSWER:
+[State answer clearly]
+
+VERIFICATION:
+[How we verified this is correct]
+
+PRACTICE TIPS:
+[Related problems and study tips]
+---
+
+IMPORTANT: Be 100% certain of your answer before providing it. If uncertain, say so explicitly.`;
+
+        const requestBody = {
+          contents: [{
+            parts: [{
+              text: prompt
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.3,  // Lower temperature for accuracy
+            topK: 20,
+            topP: 0.8,
+            maxOutputTokens: 3000,  // Allow more detailed answers
+          }
+        };
+
+        const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        if (!response.ok) {
+          let errorMessage = 'Failed to get solution from Gemini API';
+          try {
+            const error = await response.json();
+            errorMessage = error.error?.message || errorMessage;
+          } catch (e) {
+            errorMessage = `API Error ${response.status}: ${response.statusText}`;
+          }
+          throw new Error(errorMessage);
+        }
+
+        const data = await response.json();
+        
+        if (!data.candidates || !data.candidates[0]?.content?.parts?.[0]?.text) {
+          throw new Error('Invalid response from Gemini API');
+        }
+
+        return data.candidates[0].content.parts[0].text;
+      }
+
+      function showLoading(show) {
+        loadingSpinner.style.display = show ? 'flex' : 'none';
+      }
+
+      function displaySolution(problem, solution) {
+        const messagesHtml = `
+          <div class="solution-messages">
+            <div class="message user">
+              <div class="message-avatar">👤</div>
+              <div class="message-content">${escapeHtml(problem)}</div>
+            </div>
+            <div class="message assistant">
+              <div class="message-avatar">✨</div>
+              <div class="message-content">${formatSolution(solution)}</div>
+            </div>
+          </div>
+        `;
+        
+        solutionContainer.innerHTML = messagesHtml;
+      }
+
+      function formatSolution(text) {
+        // Split into sections and steps
+        const lines = text.split('\\n').map(line => line.trim()).filter(line => line);
+        let html = '';
+        let currentSection = '';
+        
+        for (const line of lines) {
+          if (line.endsWith(':') && line.length < 50) {
+            // Section header
+            if (currentSection) html += '</div>';
+            currentSection = line;
+            html += `<div class="solution-section">
+              <h4>${escapeHtml(line)}</h4>`;
+          } else if (/^\\d+\\./.test(line) || /^[-*]/.test(line)) {
+            // Step or bullet
+            html += `<div class="step-card">${escapeHtml(line)}</div>`;
+          } else {
+            // Regular text
+            html += `<p>${escapeHtml(line)}</p>`;
+          }
+        }
+        
+        if (currentSection) html += '</div>';
+        
+        return html || `<p>${escapeHtml(text)}</p>`;
+      }
+
+      function displayError(message) {
+        const errorHtml = `
+          <div class="solution-messages">
+            <div class="message assistant">
+              <div class="message-avatar">⚠️</div>
+              <div class="message-content">
+                <strong>Error:</strong><br>
+                ${escapeHtml(message)}<br><br>
+                <small>Tips:<br>
+                • Make sure your API key is correct and active<br>
+                • Check your internet connection<br>
+                • Try again in a moment</small>
+              </div>
+            </div>
+          </div>
+        `;
+        solutionContainer.innerHTML = errorHtml;
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+    </script>
+  </body>
+</html>

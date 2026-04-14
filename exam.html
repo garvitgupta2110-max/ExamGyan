@@ -1,9 +1,15 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Exam details â€“ Exam Gyan</title>
+    <title>Exam details - Exam Gyan</title>
+    <meta
+      name="description"
+      content="Read exam details, eligibility, dates, syllabus notes, and official application links on Exam Gyan."
+    />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#07142a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,13 +26,21 @@
         <nav class="nav-links">
           <a href="index.html">Home</a>
           <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
+          <a href="login.html" id="login-link">Login</a>
+          <a class="profile-link" href="user-profile.html" id="profile-link" style="display: none">Profile</a>
+          <a class="logout-link" href="#" id="logout-link" style="display: none">Logout</a>
         </nav>
       </div>
     </header>
 
     <main>
       <div class="container">
-        <a href="exams.html" class="back-link">â† Back to all exams</a>
+        <a href="exams.html" class="back-link"><- Back to all exams</a>
         <div id="exam-detail-root">
           <!-- Filled by JS -->
         </div>
@@ -54,40 +68,58 @@
         "
       >
         <p style="margin: 0">
-          Exam Gyan â€“ Your guide to exams worldwide. Always apply via official
+          Exam Gyan - Your guide to exams worldwide. Always apply via official
           links.
         </p>
-        <div style="display: flex; gap: 20px; font-size: 14px">
-          <a
-            href="terms.html"
-            style="
-              color: var(--accent);
-              text-decoration: none;
-              transition: color 0.2s;
-            "
-            >Terms & Conditions</a
-          >
-          <a
-            href="accept-terms.html"
-            style="
-              color: var(--accent);
-              text-decoration: none;
-              transition: color 0.2s;
-            "
-            >Accept Terms</a
-          >
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="accept-terms.html">Accept Terms</a>
         </div>
       </div>
     </footer>
 
     <script src="data/exams.js"></script>
+    <script src="js/config.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/chatbot.js"></script>
+    <script src="js/chatbot.js?v=20260312"></script>
     <script>
       (async function () {
         const id = new URLSearchParams(location.search).get("id");
         const root = document.getElementById("exam-detail-root");
         const notFound = document.getElementById("exam-not-found");
+        const renderExam = (exam) => {
+          document.title = exam.name + " - Exam Gyan";
+          root.innerHTML = renderExamDetail(exam);
+          root
+            .querySelector(".btn-apply")
+            ?.addEventListener("click", function () {
+              window.open(exam.applyUrl, "_blank", "noopener");
+            });
+          root
+            .querySelector(".btn-sync-syllabus")
+            ?.addEventListener("click", async function (event) {
+              const button = event.currentTarget;
+              button.disabled = true;
+              button.textContent = "Refreshing official syllabus...";
+
+              try {
+                const refreshedExam = await fetchExamById(id, {
+                  forceRefresh: true,
+                });
+                if (refreshedExam) {
+                  renderExam(refreshedExam);
+                }
+              } catch (error) {
+                button.disabled = false;
+                button.textContent = "Refresh official syllabus";
+              }
+            });
+        };
+
         if (!id) {
           root.innerHTML = "";
           notFound.style.display = "block";
@@ -101,13 +133,7 @@
           return;
         }
 
-        document.title = exam.name + " â€“ Exam Gyan";
-        root.innerHTML = renderExamDetail(exam);
-        root
-          .querySelector(".btn-apply")
-          ?.addEventListener("click", function () {
-            window.open(exam.applyUrl, "_blank", "noopener");
-          });
+        renderExam(exam);
       })();
     </script>
     <script src="js/site-enhancements.js"></script>

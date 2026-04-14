@@ -27,16 +27,17 @@ mongo = PyMongo(app)
 bcrypt = Bcrypt(app)
 
 # Gemini Config
-genai.configure(
-    api_key=os.getenv("GOOGLE_API_KEY")
-)  # expects GOOGLE_API_KEY in env
-model = genai.GenerativeModel("gemini-pro")
-chat = model.start_chat(history=[
-    {
-        "role": "user",
-        "parts": ["You are Exam Gyan AI. Help students with exams, eligibility, dates, and guidance."]
-    }
-])
+gemini_api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+chat_model_name = (
+    os.getenv("GEMINI_CHAT_MODEL")
+    or os.getenv("GEMINI_QUIZ_MODEL")
+    or "gemini-2.5-flash"
+)
+if gemini_api_key:
+    try:
+        genai.configure(api_key=gemini_api_key)
+    except Exception as e:
+        print(f"Warning: Failed to initialize Gemini api: {e}")
 
 # --- Auth Routes ---
 
@@ -93,11 +94,103 @@ def chat_api():
     msg = request.json.get("message")
     if not msg:
         return jsonify({"error": "Message required"}), 400
+    if not gemini_api_key:
+        return jsonify({
+            "error": "Gemini API key missing. Set GOOGLE_API_KEY or GEMINI_API_KEY in the environment."
+        }), 503
     try:
-        response = chat.send_message(msg)
+        model = genai.GenerativeModel(
+            model_name=chat_model_name,
+            system_instruction="You are Exam Gyan AI, a highly intelligent career counselor. Your primary logic: Whenever a user asks for course or exam recommendations for their studies, you MUST first ask them what their 'budget' is for their studies, unless they have already provided it. Do NOT recommend a course until you know their budget. Once you know their budget, decide and recommend the best courses and exams that practically fit their financial capacity. Evaluate tuition fees, living costs, and scholarships. Be highly intelligent, professional, and precise.",
+            generation_config={
+                "temperature": 0.4,
+                "top_p": 0.95,
+                "top_k": 40,
+                "max_output_tokens": 8192,
+            }
+        )
+        response = model.generate_content(msg)
         return jsonify({"reply": response.text})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+# --- Quiz Generation Route ---
+@app.route("/api/quiz", methods=["POST"])
+def quiz_api():
+    if not gemini_api_key:
+        return jsonify({
+            "error": "Gemini API key missing. Set GOOGLE_API_KEY or GEMINI_API_KEY in the environment.",
+            "source": "error"
+        }), 503
+    data = request.json or {}
+    topic = data.get("topic", "General")
+    num_questions = int(data.get("numQuestions", 5))
+    course = data.get("course", "General")
+    difficulty = data.get("difficulty", "Medium")
+    qformat = data.get("format", "PYQ")
+    mode = data.get("mode", "Practice")
+
+    # Enhanced prompt with accuracy verification
+    prompt = f"""You are a senior exam question designer for {course} with expertise in creating high-quality, verified questions.
+
+GENERATE exactly {num_questions} {difficulty}-level questions on "{topic}" in "{qformat}" format for "{mode}" mode.
+
+QUALITY STANDARDS (MUST FOLLOW):
+✓ All answers MUST be 100% correct - verify before including
+✓ Provide step-by-step SOLUTIONS explaining the reasoning
+✓ Questions should be fair, clear, and unambiguous
+✓ Mix conceptual and application-based questions
+✓ Include realistic data/values where applicable
+
+Return ONLY a valid JSON array with this structure:
+[{{
+  "question": "Clear, complete question text",
+  "options": ["Option A", "Option B", "Option C", "Option D"],
+  "answer": "The exact correct option text",
+  "solution": "Step-by-step solution: 1. [Concept] 2. [Calculation] 3. [Verification]",
+  "reviewNote": "Key concept (max 60 chars)"
+}}]
+
+CRITICAL: Every answer must be verified as 100% correct."""
+
+    try:
+        # Use model with generation config for better accuracy
+        model = genai.GenerativeModel(
+            chat_model_name,
+            generation_config={
+                "temperature": 0.2,
+                "top_p": 0.95,
+                "top_k": 40,
+                "max_output_tokens": 8192,
+                "response_mime_type": "application/json",
+            }
+        )
+        response = model.generate_content(prompt)
+        text = response.text.strip()
+        
+        # Try to extract JSON array from response
+        import re, json
+        match = re.search(r'\[.*\]', text, re.DOTALL)
+        questions = match.group(0) if match else text
+        
+        # Validate JSON
+        try:
+            parsed = json.loads(questions)
+            questions = json.dumps(parsed)
+        except Exception:
+            pass
+        
+        return jsonify({
+            "questions": questions,
+            "source": "gemini",
+            "model": chat_model_name,
+            "course": course,
+            "difficulty": difficulty,
+            "format": qformat,
+            "mode": mode
+        })
+    except Exception as e:
+        return jsonify({"error": str(e), "source": "gemini"}), 500
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login – Exam Gyan</title>
+    <title>Login - Exam Gyan</title>
     <meta name="description" content="Login to your Exam Gyan account" />
+    <meta name="theme-color" content="#07142a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -229,7 +230,7 @@
       }
 
       /* Override Google button size to fit in social-login grid */
-      .g_id_signin div[rol="button"] {
+      .g_id_signin div[role="button"] {
         width: 100% !important;
         max-width: 100% !important;
       }
@@ -311,8 +312,7 @@
     </style>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script>
-      const GOOGLE_CLIENT_ID =
-        "23430400075-4jp1d3og3q3ioqn35pg2ff4em2q97ij7.apps.googleusercontent.com";
+      let GOOGLE_CLIENT_ID = "";
       let googleIdentityInitialized = false;
       let googleButtonRetryCount = 0;
       const MAX_GOOGLE_BUTTON_RETRIES = 20;
@@ -325,6 +325,11 @@
         <nav class="nav-links">
           <a href="index.html">Home</a>
           <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="analyze.html">Analyze</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="chat.html">Gyaani AI</a>
         </nav>
       </div>
     </header>
@@ -369,9 +374,10 @@
                   type="button"
                   class="password-toggle"
                   id="passwordToggle"
-                  tabindex="-1"
+                  aria-label="Show password"
+                  aria-pressed="false"
                 >
-                  👁️
+                  Show
                 </button>
               </div>
             </div>
@@ -406,17 +412,25 @@
             id="googleConfigMessage"
             style="display: none"
           >
-            ⚠️ Google Sign-In not configured. Use email & password or see
+            Google Sign-In not configured. Use email & password or see
             <strong>GOOGLE_OAUTH_QUICK_START.md</strong> for setup.
           </div>
 
           <div class="login-footer">
             Don't have an account? <a href="#signup">Create one</a>
           </div>
+          <div class="auth-footer-links">
+            <a href="about.html">About</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms</a>
+          </div>
         </div>
       </div>
     </main>
 
+    <script src="js/config.js"></script>
     <script src="js/auth.js"></script>
     <script>
       // Check if user has accepted terms - if not, redirect to terms page
@@ -433,6 +447,20 @@
       const successMsg = document.getElementById("successMessage");
       const loginBtn = loginForm.querySelector(".login-btn");
 
+      async function loadPublicAuthConfig() {
+        try {
+          const response = await fetch("http://localhost:5001/api/config/public");
+          if (!response.ok) return;
+
+          const data = await response.json();
+          if (data && typeof data.googleClientId === "string") {
+            GOOGLE_CLIENT_ID = data.googleClientId;
+          }
+        } catch (error) {
+          // Ignore config fetch errors and fall back to email/password login
+        }
+      }
+
       // Password toggle handler
       passwordToggle.addEventListener("click", function (e) {
         e.preventDefault();
@@ -441,8 +469,16 @@
             ? "text"
             : "password";
         passwordInput.setAttribute("type", type);
-        passwordToggle.textContent =
-          type === "password" ? "👁️" : "👁️‍🗨️";
+        const isPassword = type === "password";
+        passwordToggle.textContent = isPassword ? "Show" : "Hide";
+        passwordToggle.setAttribute(
+          "aria-label",
+          isPassword ? "Show password" : "Hide password",
+        );
+        passwordToggle.setAttribute(
+          "aria-pressed",
+          isPassword ? "false" : "true",
+        );
       });
 
       // Login form handler
@@ -473,7 +509,7 @@
           const response = await AuthAPI.login(email, password, remember);
 
           // Show success message
-          successMsg.textContent = "✓ Login successful! Redirecting...";
+          successMsg.textContent = "Login successful! Redirecting...";
           successMsg.classList.add("show");
 
           // Redirect after 1.5 seconds
@@ -570,7 +606,7 @@
           const result = await AuthAPI.googleLogin(response.credential);
 
           // Show success message
-          successMsg.textContent = "✓ Login successful! Redirecting...";
+          successMsg.textContent = "Login successful! Redirecting...";
           successMsg.classList.add("show");
 
           // Redirect after 1.5 seconds
@@ -626,7 +662,7 @@
         try {
           const response = await AuthAPI.forgotPassword(email);
           successMsg.textContent =
-            "✓ Check your email for password reset instructions";
+            "Check your email for password reset instructions";
           successMsg.classList.add("show");
           setTimeout(() => {
             successMsg.classList.remove("show");
@@ -642,6 +678,8 @@
 
       // Check if user is already logged in and initialize Google button
       window.addEventListener("load", async function () {
+        await loadPublicAuthConfig();
+
         // Initialize Google Sign-In button
         initializeGoogleButton();
 
@@ -660,4 +698,6 @@
     <script src="js/site-enhancements.js"></script>
   </body>
 </html>
+
+
 

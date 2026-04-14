@@ -58,6 +58,12 @@ Open:
 - Required for auth/database: `MONGO_URI`
 - If MongoDB is not installed locally, Atlas URI in `.env` is used.
 
+## Google Sign-In
+
+To enable Google sign-in on `login.html` and `signup.html`, see:
+
+- `GOOGLE_OAUTH_QUICK_START.md`
+
 ## Common issues
 
 ### Quiz shows fallback questions

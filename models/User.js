@@ -19,6 +19,20 @@ const userSchema = new mongoose.Schema({
     type: [String],
     default: ["email"],
   },
+  role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user",
+  },
+  subscriptionPlan: {
+    type: String,
+    enum: ["free", "standard", "paid"],
+    default: "standard",
+  },
+  freeAccessGrantedAt: {
+    type: Date,
+    default: null,
+  },
   createdAt: {
     type: Date,
     default: Date.now,

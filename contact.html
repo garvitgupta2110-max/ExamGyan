@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Exam Gyan</title>
+    <meta
+      name="description"
+      content="Contact Exam Gyan for support, feedback, data corrections, and general questions about the platform."
+    />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#07142a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo">Exam <span>Gyan</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="exams.html">All Exams</a>
+          <a href="study.html">Study</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="faq.html">FAQ</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="info-hero">
+        <div class="container">
+          <span class="info-eyebrow">Contact</span>
+          <h1>Send feedback, corrections, or support questions.</h1>
+          <p>
+            If you find outdated information, a broken official link, or a
+            confusing page, this is the best place to let us know.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 12px">
+        <div class="container">
+          <div class="info-layout">
+            <div class="info-card">
+              <h2>Contact form</h2>
+              <p>
+                This form opens your email app with a pre-filled message to the
+                support address.
+              </p>
+              <form id="contactForm" class="info-stack" style="gap: 14px; margin-top: 18px">
+                <div>
+                  <label for="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    class="input-inline"
+                    type="text"
+                    placeholder="Your name"
+                    style="width: 100%; margin-top: 8px"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    class="input-inline"
+                    type="email"
+                    placeholder="you@example.com"
+                    style="width: 100%; margin-top: 8px"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="contact-topic">Topic</label>
+                  <select
+                    id="contact-topic"
+                    class="input-inline"
+                    style="width: 100%; margin-top: 8px"
+                  >
+                    <option>General support</option>
+                    <option>Official link issue</option>
+                    <option>Syllabus correction</option>
+                    <option>Account problem</option>
+                    <option>Product feedback</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    class="input-inline"
+                    rows="6"
+                    placeholder="Tell us what needs attention."
+                    style="width: 100%; margin-top: 8px; resize: vertical"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn">Open Email Draft</button>
+                <p id="contact-status" class="info-note" style="display: none; margin: 0"></p>
+              </form>
+            </div>
+
+            <aside class="info-stack">
+              <div class="info-card">
+                <h2>Direct contact</h2>
+                <div class="info-contact-list">
+                  <div><strong>Email:</strong> <a href="mailto:support@examgyan.com">support@examgyan.com</a></div>
+                  <div><strong>Website:</strong> <a href="index.html">Exam Gyan</a></div>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <h2>Good feedback to send</h2>
+                <ul>
+                  <li>The exam name and page you were viewing.</li>
+                  <li>What looked outdated, broken, or unclear.</li>
+                  <li>The official source link if you already found the correction.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 20px;
+        "
+      >
+        <p style="margin: 0">Exam Gyan - Contact and feedback for data quality and support.</p>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("contactForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("contact-name").value.trim();
+        const email = document.getElementById("contact-email").value.trim();
+        const topic = document.getElementById("contact-topic").value.trim();
+        const message = document.getElementById("contact-message").value.trim();
+        const status = document.getElementById("contact-status");
+
+        const subject = encodeURIComponent(`Exam Gyan: ${topic}`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`,
+        );
+
+        status.style.display = "block";
+        status.textContent =
+          "Opening your mail app with a draft addressed to support@examgyan.com.";
+
+        window.location.href = `mailto:support@examgyan.com?subject=${subject}&body=${body}`;
+      });
+    </script>
+    <script src="js/site-enhancements.js"></script>
+  </body>
+</html>
